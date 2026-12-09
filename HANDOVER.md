@@ -1,8 +1,12 @@
 # HANDOVER
 
-Claude Codeによる編集履歴です。記録のルールは [CLAUDE.md](CLAUDE.md) を参照してください。
+Claude Codeによる編集履歴です。記録のルールは [AGENTS.md](AGENTS.md) を参照してください。
 
 ## 2026-12-09
+
+- 変更したファイル：AGENTS.md（新規作成）、CLAUDE.md、HANDOVER.md
+- 内容：AIへの指示をAGENTS.mdに移し、CLAUDE.mdはAGENTS.mdへのリンクだけにした。AGENTS.mdでは、HANDOVER.mdの記録順を「新しい順（先頭に追加）」に変更し、コミット時のAuthorとCommitterを `Claude [使用モデル] <noreply@anthropic.com>` にするルールを追加した。HANDOVER.mdの冒頭にあるルールの参照先をAGENTS.mdに変更した
+- 次にやること：この変更のコミットとpush
 
 - 変更したファイル：CLAUDE.md、HANDOVER.md（新規作成）
 - 内容：Claude Codeの編集履歴を日付とともにHANDOVER.mdに追記するルールをCLAUDE.mdにまとめた
