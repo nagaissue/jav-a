@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jav-A 章ごとの問題データ",
+  "type": "object",
+  "required": ["chapter", "title", "lesson", "problems"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "lesson": { "type": "string" },
+    "problems": { "type": "array", "items": { "$ref": "#/$defs/problem" } }
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": ["stdin", "expectedStdout"],
+      "additionalProperties": false,
+      "properties": {
+        "stdin": { "type": "string" },
+        "expectedStdout": { "type": "string" }
+      }
+    },
+    "blank": {
+      "type": "object",
+      "required": ["id", "answer", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+$" },
+        "answer": { "type": "string" },
+        "size": { "enum": ["word", "expression", "line", "block"] }
+      }
+    },
+    "mistake": {
+      "type": "object",
+      "required": ["explanation"],
+      "additionalProperties": false,
+      "properties": {
+        "answers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "code": { "type": "string" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "required": ["id", "order", "format", "type", "title", "statement", "tests", "hints", "explanation", "relatedChapters"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^ch[0-9]{2}-q[0-9]{2}$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "format": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "type": { "enum": ["fill", "code"] },
+        "title": { "type": "string" },
+        "statement": { "type": "string" },
+        "template": { "type": "string" },
+        "blanks": { "type": "array", "items": { "$ref": "#/$defs/blank" }, "minItems": 1 },
+        "starterCode": { "type": "string" },
+        "modelAnswer": { "type": "string" },
+        "tests": { "type": "array", "items": { "$ref": "#/$defs/test" }, "minItems": 1 },
+        "hints": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "explanation": { "type": "string" },
+        "commonMistakes": { "type": "array", "items": { "$ref": "#/$defs/mistake" } },
+        "relatedChapters": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 },
+        "pcRecommended": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "fill" } } },
+          "then": { "required": ["template", "blanks"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "code" } } },
+          "then": { "required": ["starterCode", "modelAnswer"] }
+        }
+      ]
+    }
+  }
+}

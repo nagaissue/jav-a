@@ -86,7 +86,8 @@ jav-a/
 ├── src/        画面（React＋TypeScript）
 ├── problems/   各章の問題データ（JSON）
 ├── lessons/    各章の解説（Markdown）
-├── docs/       開発者向けのメモ
+├── docs/       開発者向けのメモ（問題データの形式など）
+├── scripts/    問題データの自動チェックなど
 └── prototype/  技術検証用の試作（本番のコードではない）
 ```
 

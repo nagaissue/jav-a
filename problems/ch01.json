@@ -1,0 +1,202 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 1,
+  "title": "はじめてのJavaプログラム",
+  "lesson": "lessons/ch01.md",
+  "problems": [
+    {
+      "id": "ch01-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "クラスを宣言するキーワード",
+      "statement": "「Hello, Jav-A!」と表示するプログラムです。空欄に入るキーワードを答えてください。",
+      "template": "public {{blank:b1}} Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Jav-A!\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "class", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Hello, Jav-A!\n" }
+      ],
+      "hints": [
+        "Javaのプログラムは、必ず「クラス」という入れ物の中に書きます。",
+        "Pythonで `class Dog:` と書くときと同じ英単語です。"
+      ],
+      "explanation": "Javaでは、どんなに短いプログラムでも `class` で始まるクラスの中に書きます。Pythonのように、ファイルにいきなり `print(\"...\")` と書くことはできません。\n\n`public class Main` は「`Main` という名前の、どこからでも使えるクラス」という意味です。クラスの名前はファイル名と同じにします（`Main.java`）。",
+      "commonMistakes": [
+        { "answers": { "b1": "Class" }, "explanation": "Javaは大文字と小文字を区別します。キーワードはすべて小文字で `class` と書きます。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "mainメソッドに付けるキーワード",
+      "statement": "プログラムの入口になる `main` メソッドです。空欄に入るキーワードを答えてください。",
+      "template": "public class Main {\n    public {{blank:b1}} void main(String[] args) {\n        System.out.println(\"ジャブから始めよう\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "static", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "ジャブから始めよう\n" }
+      ],
+      "hints": [
+        "`main` メソッドは、毎回 `public ______ void main(String[] args)` という決まった形で書きます。",
+        "「オブジェクトを作らなくても呼び出せる」という意味のキーワードです。6文字です。"
+      ],
+      "explanation": "`main` メソッドは `public static void main(String[] args)` という決まった形で書きます。\n\n- `public`：どこからでも呼び出せる\n- `static`：オブジェクトを作らなくても呼び出せる（クラスとオブジェクトは第9章で学びます）\n- `void`：戻り値がない\n- `String[] args`：起動時に渡される文字列の配列\n\n今は「`main` はこの形で書く」と覚えておけば大丈夫です。C言語の `int main(void)` にあたる、プログラムの入口です。",
+      "commonMistakes": [
+        { "answers": { "b1": "final" }, "explanation": "`final` を付けてもコンパイルはできますが、`static` がないと `main` メソッドとして実行できません。プログラムの入口には `static` が必要です。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "printとprintlnの使い分け",
+      "statement": "次のように表示されるよう、空欄に `print` か `println` を入れてください。\n\n```\nJav-A\nA級を目指そう\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        System.out.{{blank:b1}}(\"Jav\");\n        System.out.{{blank:b2}}(\"-A\");\n        System.out.println(\"A級を目指そう\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "print", "size": "word" },
+        { "id": "b2", "answer": "println", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Jav-A\nA級を目指そう\n" }
+      ],
+      "hints": [
+        "`println` は表示したあとに改行し、`print` は改行しません。",
+        "「Jav」と「-A」は同じ行に表示したいので、1つ目のあとでは改行しません。"
+      ],
+      "explanation": "`System.out.print` は改行せず、`System.out.println`（print line）は表示したあとに改行します。\n\n- 1つ目：`print(\"Jav\")` で改行せずに「Jav」\n- 2つ目：`println(\"-A\")` で同じ行に「-A」を続けてから改行\n\nPythonの `print(\"Jav\", end=\"\")` が Java の `print`、普通の `print(\"Jav\")` が Java の `println` にあたります。",
+      "commonMistakes": [
+        { "answers": { "b1": "println", "b2": "println" }, "explanation": "1つ目を `println` にすると「Jav」のあとで改行され、「-A」が次の行に表示されてしまいます。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "1行コメント",
+      "statement": "2行目の `println` をコメントにして、実行されないようにします。空欄に入る記号を答えてください。\n\n期待する表示：\n\n```\n表示する\nこれも表示する\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"表示する\");\n        {{blank:b1}} System.out.println(\"表示しない\");\n        System.out.println(\"これも表示する\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "//", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "表示する\nこれも表示する\n" }
+      ],
+      "hints": [
+        "その記号から行の終わりまでが、すべてコメントになります。",
+        "C言語やJavaScriptと同じ記号です。Pythonの `#` は使えません。"
+      ],
+      "explanation": "`//` から行の終わりまでは1行コメントになり、実行されません。\n\nJavaのコメントは3種類あります。\n\n- `// ...`：1行コメント\n- `/* ... */`：複数行コメント\n- `/** ... */`：Javadocコメント（クラスやメソッドの説明書きに使う）\n\nPythonの `#` はJavaではコメントにならず、コンパイルエラーになります。",
+      "commonMistakes": [
+        { "answers": { "b1": "#" }, "explanation": "`#` はPythonのコメント記号です。Javaでは使えず、コンパイルエラー（illegal character: '#'）になります。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "文字列の書き方",
+      "statement": "「Jav-A」と表示されるよう、`println` の中に入れる値を書いてください。\n\n期待する表示：\n\n```\nJav-A\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        System.out.println({{blank:b1}});\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "\"Jav-A\"", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Jav-A\n" }
+      ],
+      "hints": [
+        "文字列は引用符で囲みます。",
+        "Javaの文字列に使える引用符は、ダブルクォーテーション（`\"`）だけです。"
+      ],
+      "explanation": "Javaの文字列は、ダブルクォーテーションで `\"Jav-A\"` のように囲みます。\n\nPythonやPHPではシングルクォーテーション（`'Jav-A'`）も使えますが、Javaのシングルクォーテーションは1文字だけを表す `char` 型（第2章で学びます）に使うもので、文字列には使えません。",
+      "commonMistakes": [
+        { "answers": { "b1": "'Jav-A'" }, "explanation": "Javaではシングルクォーテーションは1文字（`char` 型）にしか使えません。`'Jav-A'` はコンパイルエラー（unclosed character literal）になります。" },
+        { "answers": { "b1": "Jav-A" }, "explanation": "引用符で囲まないと、Javaは `Jav` や `A` を変数の名前だと解釈し、コンパイルエラー（cannot find symbol）になります。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q06",
+      "order": 6,
+      "format": 3,
+      "type": "fill",
+      "title": "1行の命令を書く",
+      "statement": "空欄に1行の命令を書いて、次のように表示されるようにしてください。\n\n```\n1行目\n2行目：Javaは楽しい\n3行目\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"1行目\");\n        {{blank:b1}}\n        System.out.println(\"3行目\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "System.out.println(\"2行目：Javaは楽しい\");", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "1行目\n2行目：Javaは楽しい\n3行目\n" }
+      ],
+      "hints": [
+        "前後の行と同じ形で書けます。",
+        "行の最後にセミコロン（`;`）を忘れないようにしましょう。"
+      ],
+      "explanation": "`System.out.println(\"2行目：Javaは楽しい\");` と書きます。\n\nJavaでは、1つの命令（文）の終わりに必ずセミコロン `;` を付けます。C言語と同じで、Pythonとは違うところです。セミコロンを忘れると `';' expected` というコンパイルエラーになります。",
+      "commonMistakes": [
+        { "answers": { "b1": "System.out.println(\"2行目：Javaは楽しい\")" }, "explanation": "行の最後のセミコロンがありません。Javaでは文の終わりに `;` が必要で、ないとコンパイルエラー（';' expected）になります。" },
+        { "answers": { "b1": "print(\"2行目：Javaは楽しい\");" }, "explanation": "Pythonの書き方です。Javaでは `System.out.println(...)` と書きます。" }
+      ],
+      "relatedChapters": [1]
+    },
+    {
+      "id": "ch01-q07",
+      "order": 7,
+      "format": 4,
+      "type": "fill",
+      "title": "mainの中身を書く",
+      "statement": "`main` メソッドの中身を書いて、次の3行を表示してください。\n\n```\nJav-Aへようこそ\nまずはジャブから\n目指せA級！\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        System.out.println(\"Jav-Aへようこそ\");\n        System.out.println(\"まずはジャブから\");\n        System.out.println(\"目指せA級！\");", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Jav-Aへようこそ\nまずはジャブから\n目指せA級！\n" }
+      ],
+      "hints": [
+        "1行表示するごとに `System.out.println(...);` を1つ書きます。",
+        "「！」は全角です。表示する文字は問題文からコピーすると確実です。"
+      ],
+      "explanation": "`System.out.println` を3回書きます。\n\n```java\nSystem.out.println(\"Jav-Aへようこそ\");\nSystem.out.println(\"まずはジャブから\");\nSystem.out.println(\"目指せA級！\");\n```\n\nJavaでは字下げ（インデント）は見やすさのためのもので、Pythonと違って字下げがずれてもエラーにはなりません。ブロックの範囲は `{` と `}` で決まります。とはいえ、読みやすさのために字下げはそろえましょう。",
+      "relatedChapters": [1],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch01-q08",
+      "order": 8,
+      "format": 8,
+      "type": "code",
+      "title": "プログラム全体を書く",
+      "statement": "クラス名を `Main` として、次の2行を表示するプログラムを最初から書いてください。\n\n```\nHello, Java!\n第1章クリア\n```",
+      "starterCode": "// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"第1章クリア\");\n    }\n}\n",
+      "tests": [
+        { "stdin": "", "expectedStdout": "Hello, Java!\n第1章クリア\n" }
+      ],
+      "hints": [
+        "まず `public class Main { }` を書き、その中に `main` メソッドを書きます。",
+        "`main` メソッドは `public static void main(String[] args) { }` の形です。",
+        "`main` の中に `System.out.println(...);` を2つ書けば完成です。"
+      ],
+      "explanation": "Javaのプログラムは、次の3つの層でできています。\n\n1. クラス：`public class Main { ... }`\n2. メソッド：`public static void main(String[] args) { ... }`\n3. 命令：`System.out.println(\"...\");`\n\n```java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"第1章クリア\");\n    }\n}\n```\n\nこの形をゼロから書けるようになれば、第1章はクリアです。",
+      "commonMistakes": [
+        { "code": "System.out.println(\"Hello, Java!\");\nSystem.out.println(\"第1章クリア\");\n", "explanation": "Javaでは命令だけを書くことはできず、クラスと `main` メソッドの中に書く必要があります。" },
+        { "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"第1章クリア\");\n    }\n", "explanation": "最後の `}` が足りません。`{` と `}` は必ず対にします。クラスとメソッドの2つ分の `}` が必要です。" }
+      ],
+      "relatedChapters": [1],
+      "pcRecommended": true
+    }
+  ]
+}
