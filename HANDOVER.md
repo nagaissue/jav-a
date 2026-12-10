@@ -4,6 +4,20 @@ Claude Codeによる編集履歴です。記録のルールは [AGENTS.md](AGENT
 
 ## 2026-12-10
 
+- 変更したファイル：AGENTS.md、README.md
+- 内容：AGENTS.md から「ローカル環境を汚染しない」の節を削除した（ユーザの指示。AGENTS.md には明記しない）。README.md の「開発のしかた」にあった、その節への参照も削除した。README.md の「PCの環境を汚さない」のアピールはそのまま残している
+
+- 変更したファイル：README.md
+- 内容：「ローカル環境を汚染しない」ことを利点としてREADMEでアピールした（ユーザの指示）
+  - 「特徴」に「PCの環境を汚さない」を追加した。Javaのコンパイルと実行はブラウザの中で完結し、JDKのインストールも環境変数の設定も要らない。授業や学校のPCでも使える。PCに残るのはブラウザ内の進捗データだけ
+  - 「開発のしかた」に、開発環境も環境変数や全体の設定を書き換えずに使えること（ポータブル版のNode.js・JDK、ターミナルの中だけ有効なPATHとJAVA_HOME、npmはプロジェクト内のみ）と、PowerShellでの設定例、AGENTS.mdへの参照を追加した
+- 次にやること：判定のたびにブラウザの IndexedDB にたまるデータを消す修正（「PCに残るのは進捗データだけ」と書いたので、この修正で記述と実装をそろえる）
+
+- 変更したファイル：AGENTS.md
+- 内容：「ローカル環境を汚染しない」ルールを追加した（ユーザの指示）。環境変数はコマンドの実行中だけ有効な形で設定し、setx・レジストリ・プロファイル・git の全体設定・npm のグローバルインストールは使わない。プロジェクト外に大きなファイルを残すときは事前に伝えて報告する。このPCでの Node.js・JDK 21・Git の場所も書いた
+  - 現状の確認結果：永続的な環境変数と git の全体設定は変更していなかった。一方、動作確認のために Playwright のブラウザ（%LOCALAPPDATA%\ms-playwright、約743MB）と npm のキャッシュ（%LOCALAPPDATA%\npm-cache、約281MB）を事前の相談なしに残していた
+- 次にやること：上の2つを削除するか残すかをユーザが決める。判定のたびにブラウザの IndexedDB（CheerpJ の /files/）にたまるデータを消す修正
+
 - 変更したファイル
   - 新規：package.json、package-lock.json、vite.config.ts、tsconfig.json、index.html、.gitignore、src/ 一式（main.tsx、App.tsx、index.css、router.ts、progress.ts、data/、judge/、components/、pages/）、public/runner/index.html、public/runner/Runner.java、scripts/test-instrument.mts、.github/workflows/deploy.yml
   - 更新：README.md、prototype/cheerpj/README.md
