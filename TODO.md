@@ -9,7 +9,7 @@ Jav-A の ToDo リストです。HANDOVER.md の「次にやること」とこ�
 
 - ~~GitHub Pages を有効にし、試作をGitHub Pages上で動かす~~
 - ~~GitHub Pages の公開元を「GitHub Actions」に切り替える~~
-- 手元の main にある未送信のコミット（開発者名の更新、git の運用方針）を push する
+- ~~手元の main にある未送信のコミット（開発者名の更新、git の運用方針）を push する~~
 - push 後、GitHub Pages で第2〜7章が表示され、解けることを確かめる
 - README の mermaid の図（サーバーなしで動くしくみ）が GitHub 上で表示されるかを確かめる
 - Firefox と Safari で動くかを確かめる
