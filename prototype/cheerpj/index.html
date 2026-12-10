@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Jav-A 試作：ブラウザ内でJava 21を実行</title>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 960px; margin: 1rem auto; padding: 0 1rem; }
+    textarea { width: 100%; height: 22rem; font-family: monospace; font-size: 14px; }
+    pre { background: #111; color: #eee; padding: .75rem; min-height: 6rem; white-space: pre-wrap; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: .25rem .5rem; }
+    .credit { font-size: .8rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>試作：ブラウザ内でJava 21をコンパイル・実行</h1>
+  <p>CheerpJ 5.0 の <code>javac</code> でコンパイルし、そのまま実行します。結果は下の表に記録します。</p>
+  <p>状態：<span id="status">読み込み中…</span> ／ crossOriginIsolated：<span id="coi"></span></p>
+
+  <textarea id="source" spellcheck="false">import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Main {
+    // Java 16+: record
+    record Point(int x, int y) {}
+
+    sealed interface Shape permits Circle, Square {}
+    record Circle(double r) implements Shape {}
+    record Square(double side) implements Shape {}
+
+    // Java 21: switch のパターンマッチング
+    static double area(Shape s) {
+        return switch (s) {
+            case Circle c -> Math.PI * c.r() * c.r();
+            case Square q -> q.side() * q.side();
+        };
+    }
+
+    public static void main(String[] args) throws Exception {
+        System.out.println("Java version: " + System.getProperty("java.version"));
+
+        var p = new Point(3, 4);
+        System.out.println("record: " + p);
+
+        // Java 15+: テキストブロック
+        String text = """
+            Hello, Jav-A!
+            """;
+        System.out.print(text);
+
+        System.out.printf("area: %.2f%n", area(new Circle(1)) + area(new Square(2)));
+
+        // Java 21: record パターン
+        Object o = p;
+        if (o instanceof Point(int x, int y)) {
+            System.out.println("record pattern: x+y=" + (x + y));
+        }
+
+        // Stream API
+        System.out.println("stream: " + IntStream.rangeClosed(1, 5).boxed().map(i -> i * i).collect(Collectors.toList()));
+
+        // 通常のスレッド
+        int[] counter = {0};
+        Thread t = new Thread(() -> { synchronized (counter) { counter[0] += 10; } });
+        t.start();
+        t.join();
+        System.out.println("thread: " + counter[0]);
+
+        // Java 21: 仮想スレッド
+        try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {
+            List<Future<Integer>> fs = new ArrayList<>();
+            for (int i = 1; i <= 3; i++) {
+                int n = i;
+                fs.add(ex.submit(() -> n * 100));
+            }
+            int sum = 0;
+            for (var f : fs) sum += f.get();
+            System.out.println("virtual threads: " + sum);
+        }
+
+        System.err.println("stderr test");
+    }
+}
+</textarea>
+  <p>標準入力（Scanner などで読む内容）：</p>
+  <textarea id="stdin" spellcheck="false" style="height: 4rem"></textarea>
+  <p>制限時間：<input id="timeout" type="number" value="3000"> ms　<button id="run" disabled>コンパイルして実行</button></p>
+
+  <h2>標準出力（判定に使う）</h2>
+  <pre id="stdout"></pre>
+  <h2>画面に出た内容（コンパイルエラー・System.err など）</h2>
+  <!-- CheerpJ は id="console" の要素にJavaの出力を書き出す -->
+  <pre id="console"></pre>
+  <h2>ブラウザのconsoleに出た内容</h2>
+  <pre id="captured"></pre>
+
+  <h2>計測</h2>
+  <table>
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody id="metrics"></tbody>
+  </table>
+
+  <p class="credit">Built with <a href="https://cheerpj.com/">CheerpJ</a></p>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const metrics = [];
+    const record = (name, value) => {
+      metrics.push({ name, value });
+      $("metrics").insertAdjacentHTML("beforeend", `<tr><td>${name}</td><td>${value}</td></tr>`);
+      console.info(`[metric] ${name}: ${value}`);
+    };
+    window.__metrics = metrics;
+
+    // console に出る内容も拾う（System.out の出力先を確かめるため）
+    for (const level of ["log", "warn", "error"]) {
+      const orig = console[level].bind(console);
+      console[level] = (...args) => {
+        $("captured").textContent += `[${level}] ${args.join(" ")}\n`;
+        orig(...args);
+      };
+    }
+
+    $("coi").textContent = String(self.crossOriginIsolated);
+
+    const transferredMB = () =>
+      (performance.getEntriesByType("resource")
+        .reduce((sum, e) => sum + (e.transferSize || 0), 0) / 1024 / 1024).toFixed(1) + " MB";
+
+    const runnerSource = await (await fetch("./Runner.java")).text();
+
+    let t = performance.now();
+    await cheerpjInit({ version: 21, status: "none" });
+    record("cheerpjInit（Java 21）", `${Math.round(performance.now() - t)} ms`);
+    $("status").textContent = "準備完了";
+    $("run").disabled = false;
+
+    let runCount = 0;
+    $("run").addEventListener("click", async () => {
+      runCount++;
+      $("run").disabled = true;
+      $("console").textContent = "";
+      $("stdout").textContent = "";
+      $("status").textContent = "コンパイル中…";
+
+      // /str/ は JavaScript から書き込めるメモリ上の領域（Javaからは読み取り専用）
+      // /files/ は Java から書き込める領域（IndexedDB）
+      cheerpOSAddStringFile("/str/Main.java", $("source").value);
+      cheerpOSAddStringFile("/str/Runner.java", runnerSource);
+      cheerpOSAddStringFile("/str/input.txt", $("stdin").value);
+      const outDir = `/files/out${runCount}`;
+      const stdoutPath = `/files/stdout${runCount}.txt`;
+
+      t = performance.now();
+      const javacCode = await cheerpjRunMain(
+        "com.sun.tools.javac.Main", "", "-encoding", "UTF-8", "-d", outDir,
+        "/str/Main.java", "/str/Runner.java");
+      record(`${runCount}回目 javac（終了コード ${javacCode}）`, `${Math.round(performance.now() - t)} ms`);
+
+      if (javacCode === 0) {
+        $("status").textContent = "実行中…";
+        t = performance.now();
+        const runCode = await cheerpjRunMain(
+          "Runner", outDir + "/", "/str/input.txt", stdoutPath, $("timeout").value);
+        record(`${runCount}回目 実行（終了コード ${runCode}）`, `${Math.round(performance.now() - t)} ms`);
+        $("stdout").textContent = await (await cjFileBlob(stdoutPath)).text();
+      }
+      record(`${runCount}回目 ここまでの転送量（同一オリジン分のみ）`, transferredMB());
+      $("status").textContent = "完了";
+      $("run").disabled = false;
+      window.__done = runCount;
+    });
+    window.__ready = true;
+  </script>
+</body>
+</html>

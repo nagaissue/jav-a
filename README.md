@@ -74,7 +74,7 @@ Javaを基礎から段階的に学べる、問題演習型のWebアプリです�
 | コードエディタ | CodeMirror 6 |
 | 見た目 | Tailwind CSS |
 | Javaのバージョン | Java 21（LTS） |
-| Javaコードの実行 | ブラウザ内で実行（試作で動作を確認予定） |
+| Javaコードの実行 | ブラウザ内で実行（CheerpJ 5.0。`javac` でのコンパイルも含めてブラウザ内で完結する。試作の結果は [prototype/cheerpj/README.md](prototype/cheerpj/README.md)） |
 | データ | 問題はJSON、章の解説はMarkdown、進捗はブラウザ（localStorage）に保存。データベースとログイン機能は持たない |
 | 自動チェック | GitHub Actions（型チェックとビルド、問題データの形式チェック、本物のJDK 21による模範解答のテスト、ブラウザ内実行の確認） |
 | 公開先 | GitHub Pages |
@@ -86,7 +86,8 @@ jav-a/
 ├── src/        画面（React＋TypeScript）
 ├── problems/   各章の問題データ（JSON）
 ├── lessons/    各章の解説（Markdown）
-└── docs/       開発者向けのメモ
+├── docs/       開発者向けのメモ
+└── prototype/  技術検証用の試作（本番のコードではない）
 ```
 
 ## 開発体制
