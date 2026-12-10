@@ -31,3 +31,4 @@ Claude Codeでリポジトリ内のファイルを編集したら、作業の最
 - git の `user.name` / `user.email` の設定には頼らず、コマンドで名前とメールアドレスを直接指定する
   - 例：`git -c user.name="Claude Opus 5.5" -c user.email="noreply@anthropic.com" commit --author="Claude Opus 5.5 <noreply@anthropic.com>"`
 - コミットに含めるのは AI が編集したファイルだけにする
+- コミットメッセージは日本語で書く
