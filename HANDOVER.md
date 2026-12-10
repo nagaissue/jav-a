@@ -4,6 +4,20 @@ Claude Codeによる編集履歴です。記録のルールは [AGENTS.md](AGENT
 
 ## 2026-12-10
 
+- 変更したファイル：HANDOVER.md
+- 内容：GitHub Pagesを有効化し（ユーザ）、試作をGitHub Pages上で動かした結果を記録した（ユーザがブラウザで確認し、画面のスクリーンショットを共有）
+  - 単体のページ（prototype/cheerpj/）と無限ループ対策つきのページ（prototype/cheerpj/host.html）の両方が開けた
+  - Java 21（21.0.13）で、record、recordパターン、Stream API、Thread、仮想スレッドを含むサンプルが正しく動き、標準出力が期待どおりに表示された
+  - System.err の出力（stderr test）は、判定に使う標準出力とは別の欄に表示された
+  - 計測：cheerpjInit 48ms、1回目の javac 6,170ms（終了コード0）、1回目の実行 744ms（終了コード0）。GitHub Pagesからの転送量はほぼ0MB（CheerpJ本体はCDNから読み込むため）
+  - 「Built with CheerpJ」の表示を確認した。非商用ライセンスの警告などは画面に見当たらなかった
+  - COOP／COEPヘッダーなしで、GitHub Pages上でも動くことを確認した
+- 未確認：使ったブラウザの種類（初回の訪問かどうか）、host.html で無限ループが制限時間で止まるか、FirefoxとSafari、スマートフォン
+- 次にやること
+  - 未確認の項目をユーザが確認する
+  - 昇級問題の模範解答をいつ見せるかを決める
+  - リポジトリの初期構成（フォルダと問題データのJSON仕様）、第1章の解説と問題の作成
+
 - 変更したファイル：README.md
 - 内容：Javaの実行方式をブラウザ内実行（CheerpJ 5.0）に確定した（ユーザの決定）。技術スタックの表を確定版に直し、リポジトリ構成に prototype/ を加えた
   - 前提：CheerpJのCommunityライセンス（無料）を使うため、CDNから読み込み、アプリ内に「Built with CheerpJ」を表示する
