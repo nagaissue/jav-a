@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Jav-A Java実行環境</title>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+  <!-- CheerpJ は id="console" の要素に javac のエラーや System.err を書き出す -->
+  <pre id="console"></pre>
+  <script type="module">
+    // 親の画面（Jav-A本体）からメッセージで依頼を受け、Javaをコンパイル・実行して結果を返す
+    const consoleEl = document.getElementById("console");
+    const post = (msg) => parent.postMessage({ source: "jav-a-runner", ...msg }, "*");
+    const runnerSource = await (await fetch("./Runner.java")).text();
+
+    let count = 0;
+    let queue = Promise.resolve();
+
+    const javac = async (outDir, files) => {
+      consoleEl.textContent = "";
+      const code = await cheerpjRunMain(
+        "com.sun.tools.javac.Main", "", "-encoding", "UTF-8", "-d", outDir, ...files);
+      return { code, output: consoleEl.textContent };
+    };
+
+    // source：ユーザのコードそのもの
+    // instrumented：ループに見張り（__JavA.tick()）を差し込んだもの
+    // guardSource：見張りのクラス（__JavA）
+    async function compileAndRun({ source, instrumented, guardSource, stdin, id, javaTimeoutMs }) {
+      count++;
+      const stdoutPath = `/files/stdout${count}.txt`;
+      cheerpOSAddStringFile("/str/Runner.java", runnerSource);
+      cheerpOSAddStringFile("/str/input.txt", stdin ?? "");
+      if (id) post({ type: "phase", id, phase: "compile" });
+
+      // 1. 見張りを差し込んだコードでコンパイルする
+      let outDir = `/files/run${count}`;
+      let compiled = { code: 1, output: "" };
+      if (instrumented && guardSource) {
+        cheerpOSAddStringFile("/str/Main.java", instrumented);
+        cheerpOSAddStringFile("/str/__JavA.java", guardSource);
+        compiled = await javac(outDir, ["/str/Main.java", "/str/__JavA.java", "/str/Runner.java"]);
+      }
+      // 2. だめなら元のコードでコンパイルする。
+      //    エラーのときは、差し込んだ部分がメッセージに出ないよう、元のコードのメッセージを返す
+      if (compiled.code !== 0) {
+        outDir = `/files/run${count}b`;
+        cheerpOSAddStringFile("/str/Main.java", source);
+        compiled = await javac(outDir, ["/str/Main.java", "/str/Runner.java"]);
+      }
+      const compileExitCode = compiled.code;
+      const compileOutput = compiled.output;
+      if (compileExitCode !== 0) return { compileExitCode, compileOutput };
+
+      if (id) post({ type: "phase", id, phase: "run" });
+      consoleEl.textContent = "";
+      const runExitCode = await cheerpjRunMain(
+        "Runner", outDir + "/", "/str/input.txt", stdoutPath, String(javaTimeoutMs ?? 3000));
+      const stderr = consoleEl.textContent;
+      let stdout = "";
+      try { stdout = await (await cjFileBlob(stdoutPath)).text(); } catch { /* 出力なし */ }
+      return { compileExitCode, compileOutput, runExitCode, stdout, stderr };
+    }
+
+    window.addEventListener("message", (e) => {
+      const msg = e.data;
+      if (!msg || msg.type !== "run") return;
+      queue = queue.then(async () => {
+        try {
+          const result = await compileAndRun(msg);
+          post({ type: "result", id: msg.id, ...result });
+        } catch (err) {
+          post({ type: "error", id: msg.id, message: String(err) });
+        }
+      });
+    });
+
+    await cheerpjInit({ version: 21, status: "none" });
+    post({ type: "ready" });
+
+    // 最初のコンパイルは javac の準備に時間がかかるので、先に一度動かしておく
+    queue = queue.then(() => compileAndRun({
+      source: 'public class Main { public static void main(String[] a) { System.out.print(""); } }',
+      stdin: "", id: null, javaTimeoutMs: 3000 }))
+      .catch(() => {})
+      .then(() => post({ type: "warm" }));
+  </script>
+</body>
+</html>

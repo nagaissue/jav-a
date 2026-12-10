@@ -76,19 +76,49 @@ Javaを基礎から段階的に学べる、問題演習型のWebアプリです�
 | Javaのバージョン | Java 21（LTS） |
 | Javaコードの実行 | ブラウザ内で実行（CheerpJ 5.0。`javac` でのコンパイルも含めてブラウザ内で完結する。試作の結果は [prototype/cheerpj/README.md](prototype/cheerpj/README.md)） |
 | データ | 問題はJSON、章の解説はMarkdown、進捗はブラウザ（localStorage）に保存。データベースとログイン機能は持たない |
-| 自動チェック | GitHub Actions（型チェックとビルド、問題データの形式チェック、本物のJDK 21による模範解答のテスト、ブラウザ内実行の確認） |
-| 公開先 | GitHub Pages |
+| 自動チェック | GitHub Actions（型チェックとビルド、本物のJDK 21による模範解答のテスト。ブラウザ内実行の自動確認は今後追加） |
+| 公開先 | GitHub Pages（GitHub Actions から公開） |
 
-## リポジトリ構成（予定）
+## 対応環境
+
+- PCのブラウザ（Chrome で確認）での利用を想定しています
+- **スマートフォンでの利用は推奨していません。** ブラウザ内でのJavaのコンパイルにとても時間がかかる（初回は1分以上かかることがある）ためです。解説は読めるように、画面はスマートフォンの幅にも対応しています
+
+## 開発のしかた
+
+Node.js 22 と JDK 21 が必要です。
+
+```
+npm install
+npm run dev              # 開発用サーバーを起動する
+npm run build            # 型チェックとビルド（dist/ に出力）
+npm run verify:problems  # 全問題の模範解答を JDK 21 で実行して確かめる（JAVA_HOME か PATH の JDK を使う）
+npm run test:instrument  # 無限ループ対策（ループへの見張りの差し込み）を JDK 21 で確かめる
+```
+
+## 判定のしくみ
+
+1. ユーザの解答（穴埋めならテンプレートに当てはめたもの）を、`public/runner/` の実行ページ（iframe）に送る
+2. 無限ループ対策として、コンパイルの前にループへ制限時間の見張りを差し込む（`src/judge/instrument.ts`）
+3. CheerpJ の `javac` でコンパイルし、`Runner.java` 経由で実行して標準出力を取り出す
+4. 期待する出力と比べて正誤を判定し、エラーのときは日本語のアドバイスを出す（`src/judge/judge.ts`）
+
+## リポジトリ構成
 
 ```
 jav-a/
 ├── src/        画面（React＋TypeScript）
+│   ├── pages/      トップ、章、問題の画面
+│   ├── components/ 画面の部品（エディタ、穴埋め欄など）
+│   ├── judge/      判定のしくみ
+│   └── data/       章の一覧と問題データの読み込み
+├── public/runner/  ブラウザ内でJavaを動かす実行ページ（CheerpJ）
 ├── problems/   各章の問題データ（JSON）
 ├── lessons/    各章の解説（Markdown）
 ├── docs/       開発者向けのメモ（問題データの形式など）
 ├── scripts/    問題データの自動チェックなど
-└── prototype/  技術検証用の試作（本番のコードではない）
+├── prototype/  技術検証用の試作（本番のコードではない）
+└── .github/workflows/  自動チェックと GitHub Pages への公開
 ```
 
 ## 開発体制

@@ -4,6 +4,24 @@ Claude Codeによる編集履歴です。記録のルールは [AGENTS.md](AGENT
 
 ## 2026-12-10
 
+- 変更したファイル
+  - 新規：package.json、package-lock.json、vite.config.ts、tsconfig.json、index.html、.gitignore、src/ 一式（main.tsx、App.tsx、index.css、router.ts、progress.ts、data/、judge/、components/、pages/）、public/runner/index.html、public/runner/Runner.java、scripts/test-instrument.mts、.github/workflows/deploy.yml
+  - 更新：README.md、prototype/cheerpj/README.md
+- 内容：スマートフォンでの利用を「非推奨」に決めた（ユーザの決定。コンパイルに非常に時間がかかるため）。アプリの画面を作成した
+  - 画面：トップ（級・章の一覧、進捗、苦手な章）、章（解説と問題一覧）、問題（問題文、穴埋め欄またはコードエディタ、実行して判定、ヒント、答えを見る、解説と模範解答、前後の問題へ）。URLの「#」以降で画面を切り替える（GitHub Pagesで動くように）
+  - 判定：public/runner/ の実行ページ（iframe）でCheerpJを動かし、メッセージでやり取りする。章や問題の画面を開くと裏で実行環境を用意し、javacを一度動かして温めておく。コンパイルエラーと実行時例外には日本語のアドバイスを出し、よくある間違い（commonMistakes）に当てはまればその説明も出す
+  - 進捗：localStorageに保存する（正解した問題、判定の回数と正解の回数、読んだ解説）。章ごとの正答率を出し、3回以上判定して正答率60%未満の章を「苦手な章」として表示する。級は「無級」から始まる（昇級問題は未作成）
+  - スマートフォン：狭い画面やスマートフォンのブラウザでは「推奨していません」の案内を出す（閉じられる）。画面はスマートフォンの幅でもはみ出さない
+  - **無限ループ対策を作り直した**：試作の「時間切れならiframeを読み込み直す」方式は、一度もコンパイルしていない状態でしか効かなかった。温まったあとで無限ループを動かすと、CheerpJがブラウザに処理を返さず、画面全体が固まる（試作のhost.htmlでも再現した）。そこで、コンパイルの前にユーザのコードのループ（while、for、do）へ制限時間の見張り `__JavA.tick()` を差し込む方式にした（src/judge/instrument.ts）。行は増やさないので行番号はずれない。差し込んだコードがコンパイルできないときは、元のコードでコンパイルし直す（エラーメッセージに差し込んだ部分が出ないように）。予備として、Runner.javaと親の画面でも時間を測る
+  - 確認：scripts/test-instrument.mts（15ケース）と verify-problems（8問）が合格。Playwright（Chromium）で、第1章の8問が模範解答で正解になること、よくある間違い・出力違い・実行時例外・無限ループ2種類（約8秒で時間切れ）・時間切れのあとの正解、進捗の表示、スマートフォン幅で横にはみ出さないことを確かめた。1問目の判定は約10秒、2問目以降は約3秒
+  - GitHub Actions（.github/workflows/deploy.yml）：mainへのpushで、ビルド、問題の模範解答のテスト、見張りの差し込みのテストを行い、GitHub Pagesに公開する。試作のページも prototype/ として一緒に公開する
+- 次にやること
+  - GitHub Pagesの公開元を「GitHub Actions」に切り替える（リポジトリの Settings → Pages → Source）。切り替えないと、push後にトップページが正しく表示されない
+  - ユーザが実際に第1章を解いてみて、画面の使い勝手と問題の難易度を確かめる
+  - 第2章以降の解説と問題、昇級問題（模範解答をいつ見せるかも決める）
+  - Playwrightによるブラウザ内実行の自動確認をGitHub Actionsに入れる
+  - 判定の待ち時間の短縮（1問目の約10秒）
+
 - 変更したファイル：docs/problem-format.md、problems/schema.json、problems/ch01.json、scripts/verify-problems.mjs、lessons/ch00.md、lessons/ch01.md（すべて新規作成）、README.md
 - 内容：第0章の解説と、第1章の解説・問題8問を作成した（ユーザの指示。第0章は読み物のみで問題演習なし）
   - 問題データの形式を決めた（docs/problem-format.md、problems/schema.json）。章ごとに1つのJSONファイル。穴埋め（fill）とコードを書く問題（code）の2種類。穴は `{{blank:ID}}` で表す。判定は実行結果の標準出力を比べ、改行コード・行末の空白・最後の空行の違いは無視する。よくある間違い（commonMistakes）と、その場合の説明も持たせる
