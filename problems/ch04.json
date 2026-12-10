@@ -1,0 +1,272 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 4,
+  "title": "条件分岐",
+  "lesson": "lessons/ch04.md",
+  "problems": [
+    {
+      "id": "ch04-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "2つ目以降の条件",
+      "statement": "点数が80以上なら「優」、60以上なら「可」、それ以外は「不可」と表示します。空欄に入るキーワードを答えてください。\n\n入力例：\n\n```\n70\n```\n\n出力例：\n\n```\n可\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int score = sc.nextInt();\n        if (score >= 80) {\n            System.out.println(\"優\");\n        } {{blank:b1}} (score >= 60) {\n            System.out.println(\"可\");\n        } else {\n            System.out.println(\"不可\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "else if", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "70\n", "expectedStdout": "可\n" },
+        { "stdin": "30\n", "expectedStdout": "不可\n" }
+      ],
+      "hints": [
+        "「そうでなくて、もし〜なら」を表します。",
+        "2語です。Pythonの `elif` を省略せずに書いた形です。"
+      ],
+      "explanation": "2つ目以降の条件は `else if` と書きます。\n\n```java\nif (score >= 80) {\n    ...\n} else if (score >= 60) {\n    ...\n} else {\n    ...\n}\n```\n\n上から順に調べ、最初に当てはまった `{ }` だけが実行されます。85点なら「優」だけが表示され、「可」は表示されません。",
+      "commonMistakes": [
+        { "answers": { "b1": "elif" }, "explanation": "`elif` はPythonの書き方です。Javaでは `else if` と書きます。" },
+        { "answers": { "b1": "elseif" }, "explanation": "`else` と `if` の間には空白が必要です（PHPの `elseif` はJavaでは使えません）。" }
+      ],
+      "relatedChapters": [4]
+    },
+    {
+      "id": "ch04-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "等しいかどうかを調べる",
+      "statement": "入力した整数が偶数か奇数かを表示します。空欄に入る演算子を答えてください。\n\n入力例：\n\n```\n4\n```\n\n出力例：\n\n```\n偶数\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        if (n % 2 {{blank:b1}} 0) {\n            System.out.println(\"偶数\");\n        } else {\n            System.out.println(\"奇数\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "==", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "4\n", "expectedStdout": "偶数\n" },
+        { "stdin": "7\n", "expectedStdout": "奇数\n" }
+      ],
+      "hints": [
+        "2で割った余りが0なら偶数です。",
+        "「等しい」を調べる演算子は、`=` を2つ並べます。"
+      ],
+      "explanation": "等しいかどうかは `==` で調べます。`n % 2 == 0` は「2で割った余りが0」、つまり偶数のときに `true` です。\n\n`=` は代入です。`if (n % 2 = 0)` と書くと、Javaではコンパイルエラーになります。C言語ではエラーにならずに動いてしまう間違いですが、Javaでは **`if` の条件は必ず `boolean`** なので、コンパイルの時点で気づけます。",
+      "commonMistakes": [
+        { "answers": { "b1": "=" }, "explanation": "`=` は代入の記号です。等しいかどうかは `==` で調べます。" },
+        { "answers": { "b1": "!=" }, "explanation": "`!=` は「等しくない」です。偶数と奇数が逆に表示されます。" }
+      ],
+      "relatedChapters": [4]
+    },
+    {
+      "id": "ch04-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "switch文を抜ける",
+      "statement": "曜日の番号から曜日名を表示します。1なら「月曜日」だけが表示されるよう、空欄に入るキーワードを答えてください。\n\n入力例：\n\n```\n1\n```\n\n出力例：\n\n```\n月曜日\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int day = sc.nextInt();\n        switch (day) {\n            case 1:\n                System.out.println(\"月曜日\");\n                {{blank:b1}};\n            case 2:\n                System.out.println(\"火曜日\");\n                break;\n            default:\n                System.out.println(\"その他\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "break", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "1\n", "expectedStdout": "月曜日\n" },
+        { "stdin": "2\n", "expectedStdout": "火曜日\n" }
+      ],
+      "hints": [
+        "`case 2:` の最後にも同じキーワードがあります。",
+        "これがないと、次の `case` の処理も続けて実行されます。"
+      ],
+      "explanation": "`switch` 文では、各 `case` の最後に `break;` を書いて `switch` を抜けます。\n\n`break` がないと、次の `case` の処理も続けて実行されます（フォールスルー）。この問題で `break` を忘れると、1を入力したときに「月曜日」と「火曜日」の両方が表示されます。\n\n矢印 `->` を使う書き方なら、`break` は不要です。\n\n```java\nswitch (day) {\n    case 1 -> System.out.println(\"月曜日\");\n    case 2 -> System.out.println(\"火曜日\");\n    default -> System.out.println(\"その他\");\n}\n```",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "`break` がないと、次の `case 2:` の処理も続けて実行され、「月曜日」と「火曜日」の両方が表示されます。" },
+        { "answers": { "b1": "continue" }, "explanation": "`continue` はループ（第5章）の中で使うもので、`switch` を抜けるのには使えません。" }
+      ],
+      "relatedChapters": [4]
+    },
+    {
+      "id": "ch04-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "switch式の矢印",
+      "statement": "月の数字から季節を求めます。switch式の空欄に入る記号を答えてください。\n\n入力例：\n\n```\n1\n```\n\n出力例：\n\n```\n冬\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int month = sc.nextInt();\n        String season = switch (month) {\n            case 12, 1, 2 {{blank:b1}} \"冬\";\n            case 3, 4, 5 -> \"春\";\n            case 6, 7, 8 -> \"夏\";\n            case 9, 10, 11 -> \"秋\";\n            default -> \"不明\";\n        };\n        System.out.println(season);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "->", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "1\n", "expectedStdout": "冬\n" },
+        { "stdin": "7\n", "expectedStdout": "夏\n" }
+      ],
+      "hints": [
+        "ほかの `case` と同じ書き方です。",
+        "ハイフンと不等号を組み合わせた、矢印の形の記号です。"
+      ],
+      "explanation": "switch式では `case 値 -> 結果;` の形で書きます。`switch` 全体が値になるので、その値を変数 `season` に入れられます。\n\n- `case 12, 1, 2` のように、カンマで複数の値をまとめられる\n- `break` は不要で、フォールスルーも起きない\n- 値を返すので、最後の `}` の後ろに `;` が必要\n- すべての値に対応するため、`default` が必要\n\n1つの `switch` の中で、`case 1:`（コロン）と `case 1 ->`（矢印）を混ぜることはできません。",
+      "commonMistakes": [
+        { "answers": { "b1": ":" }, "explanation": "1つの `switch` の中で、コロン `:` と矢印 `->` の書き方を混ぜることはできません。コンパイルエラーになります。" },
+        { "answers": { "b1": "=>" }, "explanation": "`=>` はJavaScriptやPHPの記号です。Javaでは `->` を使います。" }
+      ],
+      "relatedChapters": [4]
+    },
+    {
+      "id": "ch04-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "範囲に入っているか調べる",
+      "statement": "入力した整数が1以上100以下なら「範囲内」、そうでなければ「範囲外」と表示します。空欄に入る条件式を書いてください。\n\n入力例：\n\n```\n50\n```\n\n出力例：\n\n```\n範囲内\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        if ({{blank:b1}}) {\n            System.out.println(\"範囲内\");\n        } else {\n            System.out.println(\"範囲外\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "n >= 1 && n <= 100", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "50\n", "expectedStdout": "範囲内\n" },
+        { "stdin": "150\n", "expectedStdout": "範囲外\n" },
+        { "stdin": "0\n", "expectedStdout": "範囲外\n" }
+      ],
+      "hints": [
+        "「1以上」と「100以下」の2つの条件を組み合わせます。",
+        "Pythonの `1 <= n <= 100` のように比較をつなげることはできません。`&&` で2つに分けて書きます。"
+      ],
+      "explanation": "`n >= 1 && n <= 100` と書きます。\n\nPythonでは `1 <= n <= 100` と書けますが、Javaでは書けません。`1 <= n` が先に計算されて `boolean` になり、それを `100` と比べることになるため、コンパイルエラー（bad operand types for binary operator '<='）になります。",
+      "commonMistakes": [
+        { "answers": { "b1": "1 <= n <= 100" }, "explanation": "Javaでは比較をつなげて書けません。`n >= 1 && n <= 100` のように `&&` で分けて書きます。" },
+        { "answers": { "b1": "n >= 1 || n <= 100" }, "explanation": "`||`（または）だと、150のような数も「100以下ではないが1以上」なので `true` になってしまいます。両方を満たすときは `&&` です。" }
+      ],
+      "relatedChapters": [4, 3]
+    },
+    {
+      "id": "ch04-q06",
+      "order": 6,
+      "format": 2,
+      "type": "fill",
+      "title": "三項演算子で大きいほうを選ぶ",
+      "statement": "2つの整数 `a` と `b` のうち、大きいほうを `max` に入れます。三項演算子を使って、空欄に入る式を書いてください。\n\n入力例：\n\n```\n3 8\n```\n\n出力例：\n\n```\n8\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int max = {{blank:b1}};\n        System.out.println(max);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "a > b ? a : b", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "3 8\n", "expectedStdout": "8\n" },
+        { "stdin": "9 2\n", "expectedStdout": "9\n" }
+      ],
+      "hints": [
+        "三項演算子は `条件 ? 条件がtrueのときの値 : falseのときの値` の形です。",
+        "条件は「`a` が `b` より大きい」です。"
+      ],
+      "explanation": "`a > b ? a : b` と書きます。`a > b` が `true` なら `a`、`false` なら `b` が選ばれます。\n\nPythonの `a if a > b else b` にあたります。実際のプログラムでは `Math.max(a, b)` という便利なメソッドも使えます。",
+      "commonMistakes": [
+        { "answers": { "b1": "a < b ? a : b" }, "explanation": "条件が逆です。これでは小さいほうが選ばれます。" },
+        { "answers": { "b1": "a if a > b else b" }, "explanation": "Pythonの書き方です。Javaでは `条件 ? 値1 : 値2` と書きます。" }
+      ],
+      "relatedChapters": [4]
+    },
+    {
+      "id": "ch04-q07",
+      "order": 7,
+      "format": 3,
+      "type": "fill",
+      "title": "うるう年の判定",
+      "statement": "西暦 `year` がうるう年なら `true` になる変数 `leap` を作る1行を書いてください。うるう年の条件は次のとおりです。\n\n- 4で割り切れる年はうるう年\n- ただし、100で割り切れる年はうるう年ではない\n- ただし、400で割り切れる年はうるう年\n\n入力例：\n\n```\n2024\n```\n\n出力例：\n\n```\nうるう年\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int year = sc.nextInt();\n        {{blank:b1}}\n        if (leap) {\n            System.out.println(\"うるう年\");\n        } else {\n            System.out.println(\"平年\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "boolean leap = year % 4 == 0 && year % 100 != 0 || year % 400 == 0;", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "2024\n", "expectedStdout": "うるう年\n" },
+        { "stdin": "1900\n", "expectedStdout": "平年\n" },
+        { "stdin": "2000\n", "expectedStdout": "うるう年\n" }
+      ],
+      "hints": [
+        "「割り切れる」は `year % 4 == 0`、「割り切れない」は `year % 100 != 0` と書けます。",
+        "「4で割り切れて100で割り切れない」または「400で割り切れる」と言いかえられます。",
+        "変数の型は `boolean` です。"
+      ],
+      "explanation": "```java\nboolean leap = year % 4 == 0 && year % 100 != 0 || year % 400 == 0;\n```\n\n「4で割り切れて100で割り切れない」**または**「400で割り切れる」と言いかえると、式にしやすくなります。\n\n`&&` は `||` より先に計算されるので、このままで正しく動きます。わかりやすくするなら、かっこを付けてもかまいません。\n\n```java\nboolean leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;\n```\n\n- 2024年：4で割り切れ、100で割り切れない → うるう年\n- 1900年：100で割り切れ、400で割り切れない → 平年\n- 2000年：400で割り切れる → うるう年",
+      "commonMistakes": [
+        { "answers": { "b1": "boolean leap = year % 4 == 0;" }, "explanation": "4で割り切れるだけでは不十分です。1900年は4で割り切れますが、100で割り切れて400で割り切れないので平年です。" },
+        { "answers": { "b1": "boolean leap = year % 4 == 0 && year % 100 != 0;" }, "explanation": "400で割り切れる年（2000年など）は、うるう年になります。その条件が抜けています。" }
+      ],
+      "relatedChapters": [4, 3]
+    },
+    {
+      "id": "ch04-q08",
+      "order": 8,
+      "format": 4,
+      "type": "fill",
+      "title": "年齢で料金を分ける",
+      "statement": "年齢 `age` によって、次のように料金を表示する `if` 文を書いてください。\n\n| 年齢 | 表示 |\n|---|---|\n| 12歳以下 | `子ども料金：500円` |\n| 13歳〜64歳 | `大人料金：1000円` |\n| 65歳以上 | `シニア料金：700円` |\n\n入力例：\n\n```\n12\n```\n\n出力例：\n\n```\n子ども料金：500円\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int age = sc.nextInt();\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        if (age <= 12) {\n            System.out.println(\"子ども料金：500円\");\n        } else if (age <= 64) {\n            System.out.println(\"大人料金：1000円\");\n        } else {\n            System.out.println(\"シニア料金：700円\");\n        }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "12\n", "expectedStdout": "子ども料金：500円\n" },
+        { "stdin": "13\n", "expectedStdout": "大人料金：1000円\n" },
+        { "stdin": "65\n", "expectedStdout": "シニア料金：700円\n" }
+      ],
+      "hints": [
+        "`if`、`else if`、`else` の3つに分けます。",
+        "上から順に調べるので、2つ目の条件は「64歳以下」だけで「13歳以上」も表せます。",
+        "境目の年齢（12歳、13歳、64歳、65歳）でどちらになるか、`<` と `<=` に気をつけましょう。"
+      ],
+      "explanation": "```java\nif (age <= 12) {\n    System.out.println(\"子ども料金：500円\");\n} else if (age <= 64) {\n    System.out.println(\"大人料金：1000円\");\n} else {\n    System.out.println(\"シニア料金：700円\");\n}\n```\n\n`else if (age <= 64)` に来るのは、1つ目の条件 `age <= 12` に当てはまらなかった場合だけです。そのため、`age >= 13 && age <= 64` と書かなくても「13歳〜64歳」を表せます。\n\n条件分岐では、**境目の値**（ここでは12と13、64と65）で正しく動くかを必ず確かめましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "        if (age < 12) {\n            System.out.println(\"子ども料金：500円\");\n        } else if (age < 65) {\n            System.out.println(\"大人料金：1000円\");\n        } else {\n            System.out.println(\"シニア料金：700円\");\n        }" }, "explanation": "`age < 12` だと、12歳が子ども料金になりません。「12歳以下」は `age <= 12` です。" }
+      ],
+      "relatedChapters": [4],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch04-q09",
+      "order": 9,
+      "format": 4,
+      "type": "fill",
+      "title": "switch式で月の日数を求める",
+      "statement": "月 `month` の日数を、switch式を使って変数 `days` に入れてください（2月は28日とします）。\n\n| 月 | 日数 |\n|---|---|\n| 2 | 28 |\n| 4、6、9、11 | 30 |\n| それ以外 | 31 |\n\n入力例：\n\n```\n4\n```\n\n出力例：\n\n```\n30日\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int month = sc.nextInt();\n{{blank:b1}}\n        System.out.println(days + \"日\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        int days = switch (month) {\n            case 2 -> 28;\n            case 4, 6, 9, 11 -> 30;\n            default -> 31;\n        };", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "2\n", "expectedStdout": "28日\n" },
+        { "stdin": "4\n", "expectedStdout": "30日\n" },
+        { "stdin": "12\n", "expectedStdout": "31日\n" }
+      ],
+      "hints": [
+        "`int days = switch (month) { ... };` の形で書きます。最後の `;` を忘れずに。",
+        "`case 4, 6, 9, 11 -> 30;` のように、カンマで複数の値をまとめられます。",
+        "「それ以外」は `default` です。switch式では `default` が必要です。"
+      ],
+      "explanation": "```java\nint days = switch (month) {\n    case 2 -> 28;\n    case 4, 6, 9, 11 -> 30;\n    default -> 31;\n};\n```\n\nswitch式は、選ばれた `case` の値をそのまま返します。`if` で書くよりも「月 → 日数」の対応がひと目でわかります。\n\n`default` がないと、`month` が13などのときに値が決まらないので、コンパイルエラー（the switch expression does not cover all possible input values）になります。",
+      "relatedChapters": [4],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch04-q10",
+      "order": 10,
+      "format": 8,
+      "type": "code",
+      "title": "点数を評価する",
+      "statement": "0〜100の点数を入力から読み、次のように評価を表示するプログラムを書いてください（クラス名は `Main`）。\n\n| 点数 | 表示 |\n|---|---|\n| 90以上 | `S` |\n| 80以上 | `A` |\n| 70以上 | `B` |\n| 60以上 | `C` |\n| 60未満 | `D` |\n\nただし、0未満または100より大きい値が入力されたら `エラー` と表示します。\n\n入力例：\n\n```\n85\n```\n\n出力例：\n\n```\nA\n```",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int score = sc.nextInt();\n        if (score < 0 || score > 100) {\n            System.out.println(\"エラー\");\n        } else if (score >= 90) {\n            System.out.println(\"S\");\n        } else if (score >= 80) {\n            System.out.println(\"A\");\n        } else if (score >= 70) {\n            System.out.println(\"B\");\n        } else if (score >= 60) {\n            System.out.println(\"C\");\n        } else {\n            System.out.println(\"D\");\n        }\n    }\n}\n",
+      "tests": [
+        { "stdin": "85\n", "expectedStdout": "A\n" },
+        { "stdin": "59\n", "expectedStdout": "D\n" },
+        { "stdin": "101\n", "expectedStdout": "エラー\n" }
+      ],
+      "hints": [
+        "まず、範囲外（0未満または100より大きい）かどうかを調べます。",
+        "範囲内なら、大きい点数から順に `else if` で調べていきます。",
+        "「0未満または100より大きい」は `score < 0 || score > 100` です。"
+      ],
+      "explanation": "```java\nif (score < 0 || score > 100) {\n    System.out.println(\"エラー\");\n} else if (score >= 90) {\n    System.out.println(\"S\");\n} else if (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 70) {\n    System.out.println(\"B\");\n} else if (score >= 60) {\n    System.out.println(\"C\");\n} else {\n    System.out.println(\"D\");\n}\n```\n\nポイントは2つです。\n\n1. **おかしな入力を最初に取り除く**：範囲外のチェックを先にすると、残りの条件をシンプルに書けます\n2. **大きいほうから順に調べる**：`score >= 60` を先に書くと、85点も「C」になってしまいます",
+      "commonMistakes": [
+        { "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int score = sc.nextInt();\n        if (score >= 90) {\n            System.out.println(\"S\");\n        } else if (score >= 80) {\n            System.out.println(\"A\");\n        } else if (score >= 70) {\n            System.out.println(\"B\");\n        } else if (score >= 60) {\n            System.out.println(\"C\");\n        } else {\n            System.out.println(\"D\");\n        }\n    }\n}\n", "explanation": "範囲外の点数（101など）のチェックがありません。101は「S」と表示されてしまいます。" }
+      ],
+      "relatedChapters": [4],
+      "pcRecommended": true
+    }
+  ]
+}

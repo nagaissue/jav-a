@@ -1,0 +1,304 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 2,
+  "title": "変数と型",
+  "lesson": "lessons/ch02.md",
+  "problems": [
+    {
+      "id": "ch02-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "整数の型",
+      "statement": "整数20を入れる変数 `age` を作ります。空欄に入る型を答えてください。\n\n期待する表示：\n\n```\n20\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} age = 20;\n        System.out.println(age);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "int", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "20\n" }
+      ],
+      "hints": [
+        "整数を入れるときに、ふつう使う型です。",
+        "integer（整数）を縮めた3文字です。"
+      ],
+      "explanation": "整数は `int` 型の変数に入れます。\n\nJavaでは変数を作るときに `型 名前 = 値;` の形で型を書きます。Pythonの `age = 20` のように型を書かずに作ることはできません。",
+      "commonMistakes": [
+        { "answers": { "b1": "Int" }, "explanation": "Javaは大文字と小文字を区別します。基本型はすべて小文字で `int` と書きます。" },
+        { "answers": { "b1": "" }, "explanation": "Javaでは、変数を作るときに型を書く必要があります（`var` を使う方法もあります）。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "小数の型",
+      "statement": "身長170.5を入れる変数 `height` を作ります。空欄に入る型を答えてください。\n\n期待する表示：\n\n```\n170.5\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} height = 170.5;\n        System.out.println(height);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "double", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "170.5\n" }
+      ],
+      "hints": [
+        "小数を入れるときに、ふつう使う型です。",
+        "「倍精度」を意味する英単語で、6文字です。"
+      ],
+      "explanation": "小数は `double` 型の変数に入れます。\n\n小数の型には `float` もありますが、精度が低く、値の後ろに `f` を付ける必要があります（`170.5f`）。特に理由がなければ `double` を使います。",
+      "commonMistakes": [
+        { "answers": { "b1": "int" }, "explanation": "`int` には整数しか入りません。小数を `int` に入れようとすると、コンパイルエラー（possible lossy conversion from double to int）になります。" },
+        { "answers": { "b1": "float" }, "explanation": "`170.5` のように書いた小数は `double` 型です。`float` に入れるには `170.5f` と書く必要があり、このままではコンパイルエラーになります。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "文字列と1文字の型",
+      "statement": "文字列を入れる変数 `name` と、1文字を入れる変数 `rank` を作ります。空欄に入る型を答えてください。\n\n期待する表示：\n\n```\nJav-A\nA\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} name = \"Jav-A\";\n        {{blank:b2}} rank = 'A';\n        System.out.println(name);\n        System.out.println(rank);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "String", "size": "word" },
+        { "id": "b2", "answer": "char", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Jav-A\nA\n" }
+      ],
+      "hints": [
+        "ダブルクォーテーション `\"` で囲んだものは文字列、シングルクォーテーション `'` で囲んだものは1文字です。",
+        "文字列の型は大文字で始まります。1文字の型は character を縮めた4文字です。"
+      ],
+      "explanation": "- 文字列 `\"Jav-A\"` は `String` 型\n- 1文字 `'A'` は `char` 型\n\n`String` だけは大文字で始まります。`int` や `char` などの基本型とは違い、`String` はクラス（参照型）だからです。違いは第8章で詳しく学びます。",
+      "commonMistakes": [
+        { "answers": { "b1": "string", "b2": "char" }, "explanation": "`string` ではなく、大文字で始めて `String` と書きます。小文字だとコンパイルエラー（cannot find symbol）になります。" },
+        { "answers": { "b1": "String", "b2": "String" }, "explanation": "`'A'` はシングルクォーテーションで囲んだ1文字なので `char` 型です。`String` の変数には入れられず、コンパイルエラーになります。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "真偽値の型",
+      "statement": "`true` か `false` を入れる変数 `isJavaFun` を作ります。空欄に入る型を答えてください。\n\n期待する表示：\n\n```\ntrue\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} isJavaFun = true;\n        System.out.println(isJavaFun);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "boolean", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "true\n" }
+      ],
+      "hints": [
+        "数学者ジョージ・ブールの名前から来ている型です。",
+        "7文字です。C++の `bool` を省略せずに書きます。"
+      ],
+      "explanation": "`true` / `false` は `boolean` 型です。\n\n- C++の `bool` やPythonの `bool` とは違い、Javaでは省略せずに `boolean` と書きます\n- 値の `true` / `false` は小文字です（Pythonの `True` / `False` とは違います）\n- C言語と違い、`boolean` と整数は別物です。`0` や `1` を `boolean` の代わりに使うことはできません",
+      "commonMistakes": [
+        { "answers": { "b1": "bool" }, "explanation": "Javaには `bool` という型はありません。`boolean` と書きます。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q05",
+      "order": 5,
+      "format": 1,
+      "type": "fill",
+      "title": "変更できない変数",
+      "statement": "満点を表す定数 `MAX_SCORE` を、あとから変更できない変数として作ります。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n満点は100点\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} int MAX_SCORE = 100;\n        System.out.println(\"満点は\" + MAX_SCORE + \"点\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "final", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "満点は100点\n" }
+      ],
+      "hints": [
+        "「最後の」「最終的な」という意味の英単語です。",
+        "C言語の `const` にあたりますが、Javaでは別の単語を使います。"
+      ],
+      "explanation": "`final` を付けた変数は、一度入れた値を変更できません。\n\n```java\nfinal int MAX_SCORE = 100;\nMAX_SCORE = 200;   // コンパイルエラー\n```\n\n定数の名前は `MAX_SCORE` のように、大文字とアンダースコアで書く習慣があります。\n\nこの問題では、空欄に何も書かなくても同じ表示になりますが、変更されては困る値には `final` を付けて、間違って書き換えるのを防ぎましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "const" }, "explanation": "`const` はC言語やJavaScriptのキーワードです。Javaでは予約語ですが使えず、コンパイルエラーになります。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q06",
+      "order": 6,
+      "format": 1,
+      "type": "fill",
+      "title": "型推論",
+      "statement": "右辺の値から型を自動で決めてもらう書き方で、変数 `message` を作ります。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n型を書かなくても型がある\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} message = \"型を書かなくても型がある\";\n        System.out.println(message);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "var", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "型を書かなくても型がある\n" }
+      ],
+      "hints": [
+        "Java 10から使えるようになったキーワードです。",
+        "variable（変数）を縮めた3文字です。"
+      ],
+      "explanation": "`var` を使うと、右辺の値から型が自動で決まります（型推論）。この問題では `message` は `String` 型になります。\n\n`var` を使っても静的型付けのままで、`message` にあとから数値を入れることはできません。また、`var` はメソッドの中の変数にしか使えません。\n\n（空欄に `String` と書いても正しく動きます。）",
+      "commonMistakes": [
+        { "answers": { "b1": "let" }, "explanation": "`let` はJavaScriptのキーワードです。Javaでは使えず、コンパイルエラーになります。" },
+        { "answers": { "b1": "auto" }, "explanation": "`auto` はC++のキーワードです。Javaでは `var` を使います。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q07",
+      "order": 7,
+      "format": 2,
+      "type": "fill",
+      "title": "小数の平均を求める",
+      "statement": "合計 `total` を人数 `count` で割り、平均を小数で求めます。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n3.5\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int total = 7;\n        int count = 2;\n        double avg = {{blank:b1}};\n        System.out.println(avg);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "(double) total / count", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "3.5\n" }
+      ],
+      "hints": [
+        "`total / count` だけだと、`int` どうしの割り算になります。",
+        "割り算の前に、どちらかを `double` に変換（キャスト）しましょう。"
+      ],
+      "explanation": "`(double) total / count` と書きます。`total` を先に `double` にしてから割るので、結果も `double` の `3.5` になります。\n\n`total / count` だと、`int` どうしの割り算で先に `3` になり、それが `double` の変数に入って `3.0` になります。\n\n`(double) (total / count)` も、割り算が先に行われるので `3.0` です。キャストする位置に注意しましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "total / count" }, "explanation": "`int` どうしの割り算なので、結果は小数点以下が切り捨てられた `3` になり、表示は `3.0` になります。" },
+        { "answers": { "b1": "(double) (total / count)" }, "explanation": "かっこの中の `total / count` が先に計算されて `3` になり、それを `double` にしても `3.0` です。割り算の前にキャストしましょう。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q08",
+      "order": 8,
+      "format": 2,
+      "type": "fill",
+      "title": "小数を整数にする",
+      "statement": "`double` の値段 `price` を、小数点以下を切り捨てて `int` の変数 `yen` に入れます。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n1980\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        double price = 1980.7;\n        int yen = {{blank:b1}};\n        System.out.println(yen);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "(int) price", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "1980\n" }
+      ],
+      "hints": [
+        "`double` を `int` に入れるには、明示的な変換（キャスト）が必要です。",
+        "変換したい値の前に `(型)` を付けます。"
+      ],
+      "explanation": "`(int) price` と書くと、`double` を `int` に変換（キャスト）できます。小数点以下は **切り捨て** られ、`1980` になります（四捨五入ではありません）。\n\n`double` から `int` への変換は、小数点以下の情報が失われるため、自動では行われません。「失われてもいい」という意思を `(int)` で示します。",
+      "commonMistakes": [
+        { "answers": { "b1": "price" }, "explanation": "`double` を `int` の変数にそのまま入れることはできず、コンパイルエラー（possible lossy conversion from double to int）になります。`(int)` でキャストしましょう。" },
+        { "answers": { "b1": "int(price)" }, "explanation": "`int(price)` はPythonの書き方です。Javaでは `(int) price` と、型をかっこで囲んで前に付けます。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q09",
+      "order": 9,
+      "format": 2,
+      "type": "fill",
+      "title": "大きな数の計算",
+      "statement": "1年（365日）が何ミリ秒かを計算します。`int` ではあふれてしまうので、`long` で計算されるよう、空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n31536000000\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        long msPerYear = {{blank:b1}};\n        System.out.println(msPerYear);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "365L * 24 * 60 * 60 * 1000", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "31536000000\n" }
+      ],
+      "hints": [
+        "365 × 24 × 60 × 60 × 1000 を計算します。",
+        "`365 * 24 * ...` と書くと `int` どうしの計算になり、途中であふれます。最初の数に `L` を付けると `long` で計算されます。"
+      ],
+      "explanation": "`365L * 24 * 60 * 60 * 1000` と書きます。\n\n`365 * 24 * 60 * 60 * 1000` は `int` どうしの計算なので、`int` の最大値（約21億）を超えたところであふれ、`1471228928` というおかしな値になります。結果を `long` の変数に入れても、計算そのものが `int` で行われるので直りません。\n\n最初の `365` を `365L`（`long` の値）にすると、計算全体が `long` で行われます。",
+      "commonMistakes": [
+        { "answers": { "b1": "365 * 24 * 60 * 60 * 1000" }, "explanation": "`int` どうしの計算なので途中であふれ、`1471228928` になります。最初の数に `L` を付けて `long` で計算しましょう。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q10",
+      "order": 10,
+      "format": 3,
+      "type": "fill",
+      "title": "整数を入力から読む",
+      "statement": "入力から整数を1つ読み、変数 `n` に入れる1行を書いてください。プログラムは `n` の2倍を表示します。\n\n入力例：\n\n```\n21\n```\n\n出力例：\n\n```\n42\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        {{blank:b1}}\n        System.out.println(n * 2);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "int n = sc.nextInt();", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "21\n", "expectedStdout": "42\n" },
+        { "stdin": "-5\n", "expectedStdout": "-10\n" }
+      ],
+      "hints": [
+        "変数 `n` を作る1行です。型と、`Scanner` で読む部分の両方が必要です。",
+        "`Scanner` で整数を読むメソッドは `nextInt()` です。"
+      ],
+      "explanation": "`int n = sc.nextInt();` と書きます。\n\n- `int n`：整数の変数 `n` を作る\n- `sc.nextInt()`：入力から整数を1つ読む\n\n`sc.nextLine()` は文字列（`String`）を返すので、`int` の変数には入れられません。",
+      "commonMistakes": [
+        { "answers": { "b1": "int n = sc.nextLine();" }, "explanation": "`nextLine()` は文字列（`String`）を返すので、`int` の変数には入れられません（incompatible types: String cannot be converted to int）。整数は `nextInt()` で読みます。" },
+        { "answers": { "b1": "int n = input();" }, "explanation": "`input()` はPythonの関数です。Javaでは `Scanner` の `nextInt()` を使います。" }
+      ],
+      "relatedChapters": [2]
+    },
+    {
+      "id": "ch02-q11",
+      "order": 11,
+      "format": 4,
+      "type": "fill",
+      "title": "変数をまとめて作る",
+      "statement": "商品の情報を入れる3つの変数 `name`、`price`、`inStock` を作ってください。それぞれ合う型を選び、次のように表示されるようにします。\n\n```\nノートPC\n98000\ntrue\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n{{blank:b1}}\n        System.out.println(name);\n        System.out.println(price);\n        System.out.println(inStock);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        String name = \"ノートPC\";\n        int price = 98000;\n        boolean inStock = true;", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "ノートPC\n98000\ntrue\n" }
+      ],
+      "hints": [
+        "商品名は文字列、値段は整数、在庫があるかどうかは真偽値です。",
+        "1行に1つずつ、`型 名前 = 値;` の形で書きます。"
+      ],
+      "explanation": "```java\nString name = \"ノートPC\";\nint price = 98000;\nboolean inStock = true;\n```\n\n値の種類に合わせて型を選びます。\n\n- 文字列 → `String`\n- 整数 → `int`\n- `true` / `false` → `boolean`\n\n`var` を使って書いても正解です。",
+      "relatedChapters": [2],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch02-q12",
+      "order": 12,
+      "format": 8,
+      "type": "code",
+      "title": "割り算の結果を2通りで表示する",
+      "statement": "整数 `a` と `b` を入力から読み、次の2行を表示するプログラムを書いてください（クラス名は `Main`）。\n\n1. `a ÷ b` の商（小数点以下を切り捨てた整数）\n2. `a ÷ b` を小数で計算した結果\n\n入力例：\n\n```\n7 2\n```\n\n出力例：\n\n```\n3\n3.5\n```\n\n`b` は0ではないものとします。",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(a / b);\n        System.out.println((double) a / b);\n    }\n}\n",
+      "tests": [
+        { "stdin": "7 2\n", "expectedStdout": "3\n3.5\n" },
+        { "stdin": "10 4\n", "expectedStdout": "2\n2.5\n" }
+      ],
+      "hints": [
+        "`Scanner` を作り、`nextInt()` を2回呼んで `a` と `b` を読みます。",
+        "`int` どうしの割り算は小数点以下が切り捨てられます。1行目はそのまま `a / b` で求められます。",
+        "2行目は、割り算の前にどちらかを `(double)` でキャストします。"
+      ],
+      "explanation": "```java\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(a / b);\n        System.out.println((double) a / b);\n    }\n}\n```\n\n- `a / b` は `int` どうしなので、小数点以下が切り捨てられる\n- `(double) a / b` は `a` を先に `double` にするので、小数で計算される\n\n同じ割り算でも、型によって結果が変わるのがJavaの特徴です。",
+      "commonMistakes": [
+        { "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(a / b);\n        System.out.println(a / b);\n    }\n}\n", "explanation": "2行目も `int` どうしの割り算になっています。割り算の前に `(double)` でキャストしましょう。" }
+      ],
+      "relatedChapters": [2],
+      "pcRecommended": true
+    }
+  ]
+}

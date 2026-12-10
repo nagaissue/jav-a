@@ -1,0 +1,308 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 7,
+  "title": "メソッド",
+  "lesson": "lessons/ch07.md",
+  "problems": [
+    {
+      "id": "ch07-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "戻り値の型",
+      "statement": "整数 `x` を受け取り、2乗した整数を返すメソッド `square` です。空欄に入る戻り値の型を答えてください。\n\n期待する表示：\n\n```\n25\n```",
+      "template": "public class Main {\n    static {{blank:b1}} square(int x) {\n        return x * x;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(square(5));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "int", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "25\n" }
+      ],
+      "hints": [
+        "メソッドの名前の前には、返す値の型を書きます。",
+        "`x * x` は整数どうしの掛け算なので、結果は整数です。"
+      ],
+      "explanation": "メソッドの名前の前に、返す値（戻り値）の型を書きます。`x * x` は `int` なので、戻り値の型も `int` です。\n\n```java\nstatic int square(int x) {\n    return x * x;\n}\n```\n\nPythonの `def square(x):` と違い、Javaでは戻り値の型と引数の型の両方を書きます。",
+      "commonMistakes": [
+        { "answers": { "b1": "void" }, "explanation": "`void` は「値を返さない」という意味です。`return x * x;` で値を返しているので、コンパイルエラー（unexpected return value）になります。" },
+        { "answers": { "b1": "def" }, "explanation": "`def` はPythonのキーワードです。Javaでは、メソッドの名前の前に戻り値の型を書きます。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "値を返さないメソッド",
+      "statement": "名前を受け取ってあいさつを表示するメソッド `greet` です。値は返しません。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\nこんにちは、Taroさん\nこんにちは、Hanakoさん\n```",
+      "template": "public class Main {\n    static {{blank:b1}} greet(String name) {\n        System.out.println(\"こんにちは、\" + name + \"さん\");\n    }\n\n    public static void main(String[] args) {\n        greet(\"Taro\");\n        greet(\"Hanako\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "void", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "こんにちは、Taroさん\nこんにちは、Hanakoさん\n" }
+      ],
+      "hints": [
+        "値を返さないメソッドにも、戻り値の型の場所に何か書く必要があります。",
+        "`main` メソッドにも付いている、「空っぽ」という意味のキーワードです。"
+      ],
+      "explanation": "値を返さないメソッドは、戻り値の型の場所に `void` と書きます。`main` メソッドの `public static void main` の `void` と同じです。\n\nJavaでは戻り値の型を省略できないので、何も書かないとコンパイルエラー（invalid method declaration; return type required）になります。",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "戻り値の型は省略できません。値を返さないときは `void` と書きます。" },
+        { "answers": { "b1": "String" }, "explanation": "戻り値の型を `String` にすると、`return` で文字列を返す必要があり、コンパイルエラー（missing return statement）になります。値を返さないなら `void` です。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "値を返す",
+      "statement": "2つの整数の合計を返すメソッド `add` です。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n7\n```",
+      "template": "public class Main {\n    static int add(int a, int b) {\n        {{blank:b1}} a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(3, 4));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "return", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "7\n" }
+      ],
+      "hints": [
+        "呼び出し元に値を返して、メソッドを終えるキーワードです。",
+        "C言語やPythonと同じ英単語です。"
+      ],
+      "explanation": "`return 値;` で、呼び出し元に値を返してメソッドを終えます。`add(3, 4)` の部分が、返された `7` に置き換わるイメージです。\n\n`return` がないと、`a + b;` は計算するだけの「文として成り立たない」行になり、コンパイルエラー（not a statement）になります。",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "`a + b;` だけでは値を返せません。`return` を付けて、呼び出し元に値を返します。" },
+        { "answers": { "b1": "yield" }, "explanation": "`yield` は第4章のswitch式で値を返すときに使うものです。メソッドから値を返すのは `return` です。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "mainから呼べるようにする",
+      "statement": "`main` メソッドから `twice` メソッドを呼び出します。呼び出せるよう、空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n10\n```",
+      "template": "public class Main {\n    {{blank:b1}} int twice(int n) {\n        return n * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(twice(5));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "static", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "10\n" }
+      ],
+      "hints": [
+        "`main` メソッドに付いているキーワードのうち、`public` と `void` 以外のものです。",
+        "「オブジェクトを作らなくても呼び出せる」という意味のキーワードです。"
+      ],
+      "explanation": "`main` は `static` なメソッドです。`static` なメソッドから同じクラスのメソッドを直接呼ぶには、呼ばれるほうにも `static` が必要です。\n\n`static` を付けないと、コンパイルエラー（non-static method twice(int) cannot be referenced from a static context）になります。\n\n`static` がないメソッドは、オブジェクトを作ってから呼び出すものです（第9章で学びます）。第9章でオブジェクトを学ぶまでは、メソッドには `static` を付けると覚えておきましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "`static` がないと、`static` な `main` から呼び出せず、コンパイルエラー（non-static method ... cannot be referenced from a static context）になります。" },
+        { "answers": { "b1": "public" }, "explanation": "`public` は「どこからでも呼び出せる」という意味で、`static` の代わりにはなりません。`main` から直接呼ぶには `static` が必要です。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "メソッドを組み合わせる",
+      "statement": "2つの整数の大きいほうを返すメソッド `max` があります。これを使って、3つの整数 `a`、`b`、`c` のうち最大のものを表示します。空欄に入る式を書いてください。\n\n入力例：\n\n```\n3 9 5\n```\n\n出力例：\n\n```\n9\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    static int max(int x, int y) {\n        return x > y ? x : y;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n        System.out.println({{blank:b1}});\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "max(max(a, b), c)", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "3 9 5\n", "expectedStdout": "9\n" },
+        { "stdin": "8 2 1\n", "expectedStdout": "8\n" },
+        { "stdin": "1 2 7\n", "expectedStdout": "7\n" }
+      ],
+      "hints": [
+        "`max` は引数を2つしか受け取れません。",
+        "まず `a` と `b` の大きいほうを求め、その結果と `c` を比べます。メソッドの戻り値を、別のメソッドの引数にできます。"
+      ],
+      "explanation": "`max(max(a, b), c)` と書きます。\n\n1. 内側の `max(a, b)` が先に計算され、`a` と `b` の大きいほうになる\n2. その結果と `c` を外側の `max` で比べる\n\nメソッドの戻り値は、そのまま別のメソッドの引数に使えます。`max(a, b, c)` は、引数が3つの `max` を作っていないので呼び出せません。",
+      "commonMistakes": [
+        { "answers": { "b1": "max(a, b, c)" }, "explanation": "`max` は引数を2つ受け取るメソッドなので、3つ渡すとコンパイルエラー（method max in class Main cannot be applied to given types）になります。" },
+        { "answers": { "b1": "max(a, b)" }, "explanation": "`c` と比べていません。`c` が最大のときに正しく求められません。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q06",
+      "order": 6,
+      "format": 2,
+      "type": "fill",
+      "title": "オーバーロード",
+      "statement": "正方形の面積を求める `area(int side)` と、同じ名前で長方形の面積を求める `area` を作ります。長方形のほうの引数リストを書いてください。引数名は `w` と `h` です。\n\n期待する表示：\n\n```\n9\n12\n```",
+      "template": "public class Main {\n    static int area(int side) {\n        return side * side;\n    }\n\n    static int area({{blank:b1}}) {\n        return w * h;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(3));\n        System.out.println(area(3, 4));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "int w, int h", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "9\n12\n" }
+      ],
+      "hints": [
+        "引数は「型 名前」の組を、カンマで区切って並べます。",
+        "`w` と `h` の両方に型が必要です。"
+      ],
+      "explanation": "`int w, int h` と書きます。引数ごとに型が必要で、`int w, h` のようにまとめることはできません。\n\n引数の数や型が違えば、同じ名前のメソッドを複数作れます（**オーバーロード**）。\n\n- `area(3)` → 引数1つの `area(int side)` が呼ばれる\n- `area(3, 4)` → 引数2つの `area(int w, int h)` が呼ばれる",
+      "commonMistakes": [
+        { "answers": { "b1": "w, h" }, "explanation": "Pythonと違い、Javaでは引数にも型が必要です。`int w, int h` と書きます。" },
+        { "answers": { "b1": "int w, h" }, "explanation": "変数の宣言と違い、引数は1つずつ型を書きます。`int w, int h` です。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q07",
+      "order": 7,
+      "format": 3,
+      "type": "fill",
+      "title": "戻り値を受け取る",
+      "statement": "`addOne` は、受け取った値に1を足して返すメソッドです。`x` の値が1増えるよう、空欄に1行を書いてください。\n\n期待する表示：\n\n```\n6\n```",
+      "template": "public class Main {\n    static int addOne(int n) {\n        return n + 1;\n    }\n\n    public static void main(String[] args) {\n        int x = 5;\n        {{blank:b1}}\n        System.out.println(x);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "x = addOne(x);", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "6\n" }
+      ],
+      "hints": [
+        "`addOne(x)` を呼ぶだけでは、`x` は変わりません。",
+        "返ってきた値を、`x` に代入します。"
+      ],
+      "explanation": "`x = addOne(x);` と書きます。\n\nメソッドに渡した引数は **値がコピー** されて渡されます。`addOne` の中の `n` は `x` のコピーなので、`n` を変えても `x` は変わりません。\n\n`addOne(x);` だけだと、返ってきた `6` を誰も受け取らずに捨ててしまい、`x` は `5` のままです。結果は戻り値で受け取りましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "addOne(x);" }, "explanation": "戻り値を受け取っていないので、`x` は `5` のままです。`x = addOne(x);` のように、戻り値を代入します。" }
+      ],
+      "relatedChapters": [7]
+    },
+    {
+      "id": "ch07-q08",
+      "order": 8,
+      "format": 3,
+      "type": "fill",
+      "title": "再帰の終わりの条件",
+      "statement": "`n` の階乗（n × (n-1) × … × 1）を再帰で求めるメソッド `factorial` です。終わりの条件を書く1行を空欄に書いてください。`n` が1以下なら1を返します。\n\n入力例：\n\n```\n5\n```\n\n出力例：\n\n```\n120\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    static long factorial(int n) {\n        {{blank:b1}}\n        return n * factorial(n - 1);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(factorial(n));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "if (n <= 1) return 1;", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "5\n", "expectedStdout": "120\n" },
+        { "stdin": "1\n", "expectedStdout": "1\n" },
+        { "stdin": "20\n", "expectedStdout": "2432902008176640000\n" }
+      ],
+      "hints": [
+        "`if` 文で「`n` が1以下なら1を返す」と書きます。",
+        "1行で書くなら `if (条件) return 値;` の形にできます。"
+      ],
+      "explanation": "`if (n <= 1) return 1;` と書きます（`{ }` を付けて `if (n <= 1) { return 1; }` でもかまいません）。\n\n`factorial(3)` は次のように計算されます。\n\n```\nfactorial(3) = 3 * factorial(2)\n             = 3 * 2 * factorial(1)\n             = 3 * 2 * 1\n             = 6\n```\n\n終わりの条件がないと、`factorial(0)`、`factorial(-1)`……と呼び出しが永遠に続き、`StackOverflowError` で止まります。再帰では、**必ず終わりの条件を先に書きましょう**。\n\n戻り値を `long` にしているのは、階乗はすぐに大きくなり、`int` では13!であふれるためです（第2章）。",
+      "commonMistakes": [
+        { "answers": { "b1": "if (n == 0) return 0;" }, "explanation": "終わりのときに0を返すと、掛け算の結果がすべて0になります。階乗の終わりは1を返します。" }
+      ],
+      "relatedChapters": [7, 2]
+    },
+    {
+      "id": "ch07-q09",
+      "order": 9,
+      "format": 5,
+      "type": "fill",
+      "title": "素数かどうかを調べるメソッド",
+      "statement": "整数 `n` が素数なら `true`、そうでなければ `false` を返すメソッド `isPrime` の中身を書いてください。素数は「2以上で、1と自分自身でしか割り切れない数」です。\n\n`main` は、2〜`n` の素数を空白で区切って表示します。\n\n入力例：\n\n```\n20\n```\n\n出力例：\n\n```\n2 3 5 7 11 13 17 19\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    static boolean isPrime(int n) {\n{{blank:b1}}\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        for (int i = 1; i <= n; i++) {\n            if (isPrime(i)) {\n                System.out.print(i + \" \");\n            }\n        }\n        System.out.println();\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        if (n < 2) {\n            return false;\n        }\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                return false;\n            }\n        }\n        return true;", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "20\n", "expectedStdout": "2 3 5 7 11 13 17 19\n" },
+        { "stdin": "2\n", "expectedStdout": "2\n" }
+      ],
+      "hints": [
+        "2より小さい数（1など）は素数ではありません。最初に `false` を返しましょう。",
+        "2から順に割ってみて、割り切れる数が見つかったら、その時点で `false` を返します。",
+        "最後まで割り切れなければ `true` を返します。割る数は `i * i <= n` の範囲まで調べれば十分です。"
+      ],
+      "explanation": "```java\nstatic boolean isPrime(int n) {\n    if (n < 2) {\n        return false;\n    }\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n```\n\n- 1は素数ではないので、最初に `false` を返す\n- 割り切れる数が見つかったら、その場で `return false;`（ループの途中でもメソッドを抜けられる）\n- ループを最後まで抜けたら、割り切れる数がなかったので `return true;`\n\n`i * i <= n` まで調べれば十分なのは、`n` が `a × b` と割り切れるなら、`a` と `b` のどちらかは必ず √n 以下だからです。`i < n` でも正解ですが、大きな数では遅くなります。\n\n「素数かどうか」をメソッドに分けたので、`main` は「素数なら表示する」とだけ書けて読みやすくなっています。",
+      "commonMistakes": [
+        { "answers": { "b1": "        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                return false;\n            }\n        }\n        return true;" }, "explanation": "1が素数と判定されてしまいます。2より小さい数は素数ではないので、最初に `false` を返しましょう。" }
+      ],
+      "relatedChapters": [7, 5],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch07-q10",
+      "order": 10,
+      "format": 5,
+      "type": "fill",
+      "title": "配列の平均を返すメソッド",
+      "statement": "`int` の配列を受け取り、要素の平均を `double` で返すメソッド `average` の中身を書いてください。配列の要素は1個以上あるものとします。\n\n期待する表示：\n\n```\n2.5\n10.0\n7.5\n```",
+      "template": "public class Main {\n    static double average(int[] values) {\n{{blank:b1}}\n    }\n\n    public static void main(String[] args) {\n        System.out.println(average(new int[] {1, 2, 3, 4}));\n        System.out.println(average(new int[] {10}));\n        System.out.println(average(new int[] {7, 8}));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        int sum = 0;\n        for (int v : values) {\n            sum += v;\n        }\n        return (double) sum / values.length;", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "2.5\n10.0\n7.5\n" }
+      ],
+      "hints": [
+        "まず、すべての要素の合計を求めます。拡張for文が便利です。",
+        "要素の数は `values.length` です。",
+        "`int` どうしの割り算にならないよう、`(double)` でキャストしてから割ります。"
+      ],
+      "explanation": "```java\nstatic double average(int[] values) {\n    int sum = 0;\n    for (int v : values) {\n        sum += v;\n    }\n    return (double) sum / values.length;\n}\n```\n\n- 引数に配列を受け取るときは、型を `int[]` と書く\n- 要素の数は `values.length`（第6章）\n- `sum / values.length` だと `int` どうしの割り算になり、`2.5` が `2.0` になる（第2章）\n\n`main` の `new int[] {1, 2, 3, 4}` は、変数に入れずにその場で配列を作って渡す書き方です。",
+      "commonMistakes": [
+        { "answers": { "b1": "        int sum = 0;\n        for (int v : values) {\n            sum += v;\n        }\n        return sum / values.length;" }, "explanation": "`sum / values.length` は `int` どうしの割り算なので、小数点以下が切り捨てられます。`(double) sum / values.length` としましょう。" }
+      ],
+      "relatedChapters": [7, 6, 2],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch07-q11",
+      "order": 11,
+      "format": 6,
+      "type": "fill",
+      "title": "メソッド全体を書く",
+      "statement": "文字列 `s` の中に、文字 `c` が何回出てくるかを数えて返すメソッド `countChar` を、メソッド全体（`static` から最後の `}` まで）書いてください。`main` からは `countChar(\"banana\", 'a')` のように呼び出します。\n\n期待する表示：\n\n```\n3\n1\n0\n```",
+      "template": "public class Main {\n{{blank:b1}}\n\n    public static void main(String[] args) {\n        System.out.println(countChar(\"banana\", 'a'));\n        System.out.println(countChar(\"Jav-A\", 'A'));\n        System.out.println(countChar(\"hello\", 'z'));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "    static int countChar(String s, char c) {\n        int count = 0;\n        for (int i = 0; i < s.length(); i++) {\n            if (s.charAt(i) == c) {\n                count++;\n            }\n        }\n        return count;\n    }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "3\n1\n0\n" }
+      ],
+      "hints": [
+        "呼び出し方から、引数は `String` と `char`、戻り値は回数なので `int` です。",
+        "`for` で文字列の先頭から1文字ずつ `charAt(i)` で取り出し、`c` と比べます。",
+        "`char` どうしは `==` で比べられます（`String` と違い、基本型だからです）。"
+      ],
+      "explanation": "```java\nstatic int countChar(String s, char c) {\n    int count = 0;\n    for (int i = 0; i < s.length(); i++) {\n        if (s.charAt(i) == c) {\n            count++;\n        }\n    }\n    return count;\n}\n```\n\n呼び出し方 `countChar(\"banana\", 'a')` から、メソッドの形を決めます。\n\n- 1つ目の引数は文字列なので `String s`\n- 2つ目の引数は `'a'`（シングルクォーテーション）なので `char c`\n- 回数を返すので、戻り値の型は `int`\n\n`char` は基本型なので `==` で比べられます。`String` の比較に `equals` が必要なのとは違います（第3章）。\n\n`Jav-A` の中の `A` は1回です（小文字の `a` は数えません）。",
+      "relatedChapters": [7, 3],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch07-q12",
+      "order": 12,
+      "format": 8,
+      "type": "code",
+      "title": "最大公約数と最小公倍数",
+      "statement": "2つの正の整数 `a` と `b` を入力から読み、最大公約数と最小公倍数を表示するプログラムを書いてください（クラス名は `Main`）。\n\n最大公約数を返すメソッド `static int gcd(int a, int b)` を作って使いましょう。\n\n入力例：\n\n```\n12 18\n```\n\n出力例：\n\n```\n最大公約数：6\n最小公倍数：36\n```",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    static int gcd(int a, int b) {\n        if (b == 0) {\n            return a;\n        }\n        return gcd(b, a % b);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int g = gcd(a, b);\n        System.out.println(\"最大公約数：\" + g);\n        System.out.println(\"最小公倍数：\" + a / g * b);\n    }\n}\n",
+      "tests": [
+        { "stdin": "12 18\n", "expectedStdout": "最大公約数：6\n最小公倍数：36\n" },
+        { "stdin": "7 5\n", "expectedStdout": "最大公約数：1\n最小公倍数：35\n" }
+      ],
+      "hints": [
+        "最大公約数は「ユークリッドの互除法」で求められます。`a` を `b` で割った余りを `r` とすると、`a` と `b` の最大公約数は、`b` と `r` の最大公約数と同じです。",
+        "互除法は再帰で書けます。`b` が0になったら `a` が最大公約数です。`gcd(b, a % b)` を呼びましょう。",
+        "最小公倍数は `a × b ÷ 最大公約数` です。"
+      ],
+      "explanation": "```java\nstatic int gcd(int a, int b) {\n    if (b == 0) {\n        return a;\n    }\n    return gcd(b, a % b);\n}\n```\n\n**ユークリッドの互除法**：「`a` と `b` の最大公約数」は「`b` と `a % b` の最大公約数」と同じ、という性質をくり返し使います。\n\n```\ngcd(12, 18) = gcd(18, 12) = gcd(12, 6) = gcd(6, 0) = 6\n```\n\n最小公倍数は `a * b / g` で求められます。模範解答の `a / g * b` は、先に割ることで `a * b` が大きくなりすぎて `int` があふれるのを防いでいます。\n\n`while` ループで書くこともできます。\n\n```java\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n}\nreturn a;\n```\n\nこれでC級の範囲の問題はすべてです。おつかれさまでした。",
+      "relatedChapters": [7, 5],
+      "pcRecommended": true
+    }
+  ]
+}

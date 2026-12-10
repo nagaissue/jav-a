@@ -60,6 +60,17 @@ const COMPILE_ADVICE: [RegExp, string][] = [
   [/cannot find symbol/, "名前の書き間違いがないか確かめましょう（大文字と小文字の違いも含みます）。文字列なら「\"」で囲む必要があります。"],
   [/class, interface, enum, or record expected|class .* is public, should be declared in a file named/, "プログラムは「public class Main { ... }」の中に書きます。"],
   [/not a statement/, "命令として成り立っていない部分があります。書き方を見直しましょう。"],
+  [/possible lossy conversion/, "小数を整数に入れるなど、情報が失われる型変換は自動では行われません。「(int)」のようにキャストしましょう。"],
+  [/cannot be converted to boolean/, "if や while の条件は boolean（true / false）にします。等しいかどうかは「=」ではなく「==」で調べます。"],
+  [/bad operand types for binary operator/, "演算子の両側の型が合っていません。「1 <= n <= 100」のようには書けないので、「n >= 1 && n <= 100」と分けて書きます。"],
+  [/array required, but String found/, "文字列に [ ] は使えません。1文字を取り出すには charAt を使います。"],
+  [/might not have been initialized/, "値を入れていない変数を使っています。"],
+  [/cannot assign a value to final variable/, "final を付けた変数は、あとから変更できません。"],
+  [/the switch expression does not cover all possible input values/, "switch式には default が必要です。"],
+  [/missing return statement/, "値を返すメソッドで、return を通らない道があります。どの場合も return で値を返しましょう。"],
+  [/unexpected return value/, "void のメソッドでは値を return できません。値を返すなら、戻り値の型を書きます。"],
+  [/non-static method .* cannot be referenced from a static context/, "main から直接呼ぶメソッドには static を付けます。"],
+  [/cannot be applied to given types/, "メソッドに渡す引数の数や型が、メソッドの定義と合っていません。"],
   [/incompatible types/, "型が合っていません。"],
 ];
 
@@ -72,6 +83,8 @@ const RUNTIME_ADVICE: [RegExp, string][] = [
   [/ArithmeticException/, "計算できない計算をしました（ArithmeticException）。0 で割っていないか確かめましょう。"],
   [/NumberFormatException/, "数値に変換できない文字列を変換しようとしました（NumberFormatException）。"],
   [/InputMismatchException|NoSuchElementException/, "入力の読み取りに失敗しました。読み取る型や回数が入力と合っているか確かめましょう。"],
+  [/IllegalFormatConversionException/, "printf の書式と値の型が合っていません（%d は整数、%f は小数、%s は文字列）。"],
+  [/StackOverflowError/, "メソッドの呼び出しが深くなりすぎました（StackOverflowError）。再帰に終わりの条件があるか、その条件に届くかを確かめましょう。"],
 ];
 
 const adviceFor = (text: string, table: [RegExp, string][]) =>

@@ -1,0 +1,306 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 6,
+  "title": "配列",
+  "lesson": "lessons/ch06.md",
+  "problems": [
+    {
+      "id": "ch06-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "配列の型",
+      "statement": "3つの点数をまとめて入れる配列 `scores` を作ります。空欄に入る記号を答えてください。\n\n期待する表示：\n\n```\n92\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int{{blank:b1}} scores = {80, 92, 75};\n        System.out.println(scores[1]);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "[]", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "92\n" }
+      ],
+      "hints": [
+        "「`int` の配列」という型を作ります。",
+        "型の後ろに、かっこを2つ付けます。要素を使うときと同じ形のかっこです。"
+      ],
+      "explanation": "`int[]` は「`int` の配列」という型です。`{80, 92, 75}` と値を並べると、その値の入った配列が作られます。\n\n`scores[1]` は添字1の要素です。添字は0から始まるので、2番目の `92` が表示されます。",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "`[]` がないと `scores` はただの `int` になり、`{ }` の値を入れられません（illegal initializer for int）。" },
+        { "answers": { "b1": "()" }, "explanation": "配列の型には角かっこ `[]` を使います。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "大きさを決めて配列を作る",
+      "statement": "要素が3個の `int` の配列を作ります。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n0\n7\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {{blank:b1}} int[3];\n        System.out.println(a[0]);\n        a[0] = 7;\n        System.out.println(a[0]);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "new", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "0\n7\n" }
+      ],
+      "hints": [
+        "新しく作ることを表すキーワードです。",
+        "C++でメモリを確保するときにも使う3文字の単語です。"
+      ],
+      "explanation": "`new int[3]` で、要素が3個の `int` の配列を作ります。\n\n`new` で作った配列には、最初から決まった値が入っています。`int` なら `0`、`boolean` なら `false`、`String` なら `null` です。そのため、最初の `println` では `0` が表示されます。\n\n`new` はこのあと第9章で学ぶオブジェクトを作るときにも使います。",
+      "commonMistakes": [
+        { "answers": { "b1": "" }, "explanation": "大きさを決めて配列を作るには `new` が必要です。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "配列の長さ",
+      "statement": "配列 `nums` の要素をすべて足します。空欄に入る、配列の長さを表す言葉を答えてください。\n\n期待する表示：\n\n```\n15\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3, 4, 5};\n        int sum = 0;\n        for (int i = 0; i < nums.{{blank:b1}}; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "length", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "15\n" }
+      ],
+      "hints": [
+        "文字列の文字数を調べるときと同じ英単語です。",
+        "ただし、配列のときは `( )` を付けません。"
+      ],
+      "explanation": "配列の長さ（要素の数）は `nums.length` です。\n\n| 対象 | 長さ |\n|---|---|\n| 配列 | `a.length`（かっこなし） |\n| 文字列 | `s.length()`（かっこあり） |\n| `List`（第14章） | `list.size()` |\n\nまぎらわしいですが、配列の `length` はメソッドではなく、配列が持っている値（フィールド）なので `( )` を付けません。",
+      "commonMistakes": [
+        { "answers": { "b1": "length()" }, "explanation": "配列の長さには `( )` を付けません。`length()` は文字列の文字数を求めるメソッドです。" },
+        { "answers": { "b1": "size()" }, "explanation": "配列に `size()` はありません。配列の長さは `length` です。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "拡張for文",
+      "statement": "配列 `names` の要素を先頭から1つずつ取り出して表示します。空欄に入る記号を答えてください。\n\n期待する表示：\n\n```\nAlice\nBob\nCarol\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        String[] names = {\"Alice\", \"Bob\", \"Carol\"};\n        for (String name {{blank:b1}} names) {\n            System.out.println(name);\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": ":", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Alice\nBob\nCarol\n" }
+      ],
+      "hints": [
+        "Pythonの `for name in names:` にあたる書き方です。",
+        "Javaでは `in` の代わりに記号を1つ使います。"
+      ],
+      "explanation": "`for (型 変数 : 配列)` は **拡張for文** です。配列の要素を先頭から1つずつ取り出して、変数に入れてくれます。\n\n添字が要らないときは、ふつうの `for` よりも短く、範囲外のエラーも起きないので便利です。\n\nただし、拡張for文では「今が何番目か」はわかりません。添字が必要なときや、要素を書き換えたいときは、ふつうの `for` を使います。",
+      "commonMistakes": [
+        { "answers": { "b1": "in" }, "explanation": "`in` はPythonの書き方です。Javaの拡張for文では `:` を使います。" }
+      ],
+      "relatedChapters": [6, 5]
+    },
+    {
+      "id": "ch06-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "最後の要素",
+      "statement": "配列 `nums` の最後の要素を表示します。配列の長さが変わっても動くよう、`length` を使って空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n9\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {4, 7, 1, 9};\n        System.out.println(nums[{{blank:b1}}]);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "nums.length - 1", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "9\n" }
+      ],
+      "hints": [
+        "添字は0から始まります。要素が4個なら、添字は0〜3です。",
+        "最後の添字は「長さ - 1」です。"
+      ],
+      "explanation": "`nums[nums.length - 1]` が最後の要素です。添字は `0` 〜 `length - 1` なので、`nums.length` そのものは範囲の外です。\n\n`nums[nums.length]` と書くと、実行時にエラー（ArrayIndexOutOfBoundsException）になります。Pythonの `nums[-1]` も使えません。",
+      "commonMistakes": [
+        { "answers": { "b1": "nums.length" }, "explanation": "添字は0から始まるので、`nums.length` は範囲の外です。実行時にエラー（ArrayIndexOutOfBoundsException）になります。" },
+        { "answers": { "b1": "-1" }, "explanation": "Pythonと違い、Javaでは負の添字は使えません。実行時にエラーになります。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q06",
+      "order": 6,
+      "format": 2,
+      "type": "fill",
+      "title": "配列の中身を表示する",
+      "statement": "配列 `nums` の中身を `[3, 1, 4]` の形で表示します。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n[3, 1, 4]\n```",
+      "template": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {3, 1, 4};\n        System.out.println({{blank:b1}});\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "Arrays.toString(nums)", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "[3, 1, 4]\n" }
+      ],
+      "hints": [
+        "配列をそのまま `println` しても、中身は表示されません。",
+        "1行目で `import` している `Arrays` クラスの、文字列に変換するメソッドを使います。"
+      ],
+      "explanation": "`Arrays.toString(nums)` で、配列の中身を `[3, 1, 4]` の形の文字列にできます。\n\n配列をそのまま `System.out.println(nums)` とすると、`[I@1b6d3586` のような文字が表示されます。これは「`int` の配列（`[I`）がメモリのどこにあるか」を表すもので、中身ではありません。",
+      "commonMistakes": [
+        { "answers": { "b1": "nums" }, "explanation": "配列をそのまま表示すると、`[I@1b6d3586` のような文字が表示され、中身は見えません。`Arrays.toString(nums)` を使います。" },
+        { "answers": { "b1": "nums.toString()" }, "explanation": "配列の `toString()` は中身を表示してくれず、`[I@...` のような文字になります。`Arrays.toString(nums)` を使います。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q07",
+      "order": 7,
+      "format": 2,
+      "type": "fill",
+      "title": "二次元配列の要素",
+      "statement": "2行3列の二次元配列 `table` から、2行目の3列目の値（6）を表示します。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n6\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int[][] table = {\n            {1, 2, 3},\n            {4, 5, 6}\n        };\n        System.out.println({{blank:b1}});\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "table[1][2]", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "6\n" }
+      ],
+      "hints": [
+        "`table[行][列]` の順に書きます。",
+        "添字は0から始まるので、2行目は `1`、3列目は `2` です。"
+      ],
+      "explanation": "`table[1][2]` と書きます。\n\n- `table[1]` は2行目の配列 `{4, 5, 6}`\n- `table[1][2]` はその3番目の要素 `6`\n\n二次元配列は「配列の配列」です。`table[1, 2]` のようにカンマで区切ることはできません。",
+      "commonMistakes": [
+        { "answers": { "b1": "table[2][3]" }, "explanation": "添字は0から始まります。2行目3列目は `table[1][2]` です。`table[2][3]` は範囲の外で、実行時にエラーになります。" },
+        { "answers": { "b1": "table[1, 2]" }, "explanation": "Javaの二次元配列は `table[1][2]` と、かっこを分けて書きます。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q08",
+      "order": 8,
+      "format": 3,
+      "type": "fill",
+      "title": "配列を並べ替える",
+      "statement": "配列 `nums` を小さい順に並べ替える1行を書いてください。\n\n期待する表示：\n\n```\n[1, 1, 3, 4, 5]\n```",
+      "template": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {3, 1, 4, 1, 5};\n        {{blank:b1}}\n        System.out.println(Arrays.toString(nums));\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "Arrays.sort(nums);", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "[1, 1, 3, 4, 5]\n" }
+      ],
+      "hints": [
+        "`Arrays` クラスには、並べ替えのためのメソッドがあります。",
+        "「並べ替える」を意味する英単語のメソッドです。"
+      ],
+      "explanation": "`Arrays.sort(nums);` で、配列を小さい順に並べ替えます。\n\n`Arrays.sort` は新しい配列を返すのではなく、**渡した配列そのものを並べ替えます**。そのため、結果を変数に入れる必要はありません（戻り値はありません）。\n\nPythonの `nums.sort()` のように、配列そのものに `sort` メソッドはありません。",
+      "commonMistakes": [
+        { "answers": { "b1": "nums.sort();" }, "explanation": "配列には `sort` メソッドがありません。`Arrays.sort(nums);` と書きます。" },
+        { "answers": { "b1": "nums = Arrays.sort(nums);" }, "explanation": "`Arrays.sort` は配列そのものを並べ替え、何も返しません（`void`）。結果を代入することはできず、コンパイルエラーになります。" }
+      ],
+      "relatedChapters": [6]
+    },
+    {
+      "id": "ch06-q09",
+      "order": 9,
+      "format": 3,
+      "type": "fill",
+      "title": "入力を配列に読み込む",
+      "statement": "1行目に個数 `n`、2行目に `n` 個の整数が与えられます。整数を配列に読み込み、逆の順番で表示します。ループの中の空欄に1行を書いてください。\n\n入力例：\n\n```\n4\n1 2 3 4\n```\n\n出力例：\n\n```\n4\n3\n2\n1\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) {\n            {{blank:b1}}\n        }\n        for (int i = n - 1; i >= 0; i--) {\n            System.out.println(nums[i]);\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "nums[i] = sc.nextInt();", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "4\n1 2 3 4\n", "expectedStdout": "4\n3\n2\n1\n" },
+        { "stdin": "3\n10 -5 7\n", "expectedStdout": "7\n-5\n10\n" }
+      ],
+      "hints": [
+        "`i` 番目の要素に、入力から読んだ整数を入れます。",
+        "整数は `sc.nextInt()` で読みます。"
+      ],
+      "explanation": "`nums[i] = sc.nextInt();` と書きます。ループで `i` が0から `n - 1` まで変わるので、読んだ整数が順に配列に入ります。\n\n入力の個数がわかってから `new int[n]` で配列を作っている点にも注目しましょう。配列の大きさは、作るときに決まっていれば変数で指定できます。\n\n値を全部読み終えてから逆順に表示するので、「あとで使うために値をとっておく」配列が必要になります。",
+      "commonMistakes": [
+        { "answers": { "b1": "nums = sc.nextInt();" }, "explanation": "`nums` は配列なので、整数をそのまま入れることはできません。`nums[i]` のように、何番目の要素に入れるかを指定します。" }
+      ],
+      "relatedChapters": [6, 5]
+    },
+    {
+      "id": "ch06-q10",
+      "order": 10,
+      "format": 4,
+      "type": "fill",
+      "title": "サイコロの目を数える",
+      "statement": "サイコロを `n` 回振った結果（1〜6の整数）が与えられます。それぞれの目が何回出たかを、配列 `count` を使って数えてください。`count[1]` に1の目の回数、`count[6]` に6の目の回数が入るようにします。\n\n入力例：\n\n```\n10\n1 3 3 6 2 3 1 6 5 3\n```\n\n出力例：\n\n```\n1の目：2回\n2の目：1回\n3の目：4回\n4の目：0回\n5の目：1回\n6の目：2回\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] count = new int[7];\n{{blank:b1}}\n        for (int face = 1; face <= 6; face++) {\n            System.out.println(face + \"の目：\" + count[face] + \"回\");\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        for (int i = 0; i < n; i++) {\n            int d = sc.nextInt();\n            count[d]++;\n        }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "10\n1 3 3 6 2 3 1 6 5 3\n", "expectedStdout": "1の目：2回\n2の目：1回\n3の目：4回\n4の目：0回\n5の目：1回\n6の目：2回\n" },
+        { "stdin": "3\n6 6 4\n", "expectedStdout": "1の目：0回\n2の目：0回\n3の目：0回\n4の目：1回\n5の目：0回\n6の目：2回\n" }
+      ],
+      "hints": [
+        "`n` 回くり返して、サイコロの目を1つずつ読みます。",
+        "読んだ目を `d` とすると、`count[d]` を1増やせば数えられます。",
+        "`count` の大きさを7にしているのは、添字1〜6をそのまま目の数として使うためです（`count[0]` は使いません）。"
+      ],
+      "explanation": "```java\nfor (int i = 0; i < n; i++) {\n    int d = sc.nextInt();\n    count[d]++;\n}\n```\n\n読んだ目 `d` を **添字として使い**、`count[d]` を1増やします。`if` で6通りに分ける必要はありません。\n\n「値を添字にして数える」のは配列のよくある使い方です。`new int[7]` の要素は最初から0なので、そのまま数え始められます。",
+      "relatedChapters": [6, 5],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch06-q11",
+      "order": 11,
+      "format": 4,
+      "type": "fill",
+      "title": "二次元配列の行ごとの合計",
+      "statement": "二次元配列 `table` の行ごとの合計を表示してください。行の数や列の数が変わっても動くように、`length` を使って書きます。\n\n期待する表示：\n\n```\n1行目：6\n2行目：15\n3行目：24\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int[][] table = {\n            {1, 2, 3},\n            {4, 5, 6},\n            {7, 8, 9}\n        };\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        for (int i = 0; i < table.length; i++) {\n            int sum = 0;\n            for (int j = 0; j < table[i].length; j++) {\n                sum += table[i][j];\n            }\n            System.out.println((i + 1) + \"行目：\" + sum);\n        }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "1行目：6\n2行目：15\n3行目：24\n" }
+      ],
+      "hints": [
+        "外側のループで行を、内側のループで列をくり返します。",
+        "行の数は `table.length`、`i` 行目の列の数は `table[i].length` です。",
+        "合計を入れる変数は、行ごとに0に戻す必要があります。どこで作ればよいでしょうか。"
+      ],
+      "explanation": "```java\nfor (int i = 0; i < table.length; i++) {\n    int sum = 0;\n    for (int j = 0; j < table[i].length; j++) {\n        sum += table[i][j];\n    }\n    System.out.println((i + 1) + \"行目：\" + sum);\n}\n```\n\n- 行の数は `table.length`、各行の列の数は `table[i].length`\n- `sum` を **外側のループの中** で作ると、行ごとに0から数え直せる\n- 表示は `(i + 1)` をかっこで囲んで、先に数値として足す（第3章）\n\n内側を拡張for文にして `for (int x : table[i]) sum += x;` と書くこともできます。",
+      "commonMistakes": [
+        { "answers": { "b1": "        int sum = 0;\n        for (int i = 0; i < table.length; i++) {\n            for (int j = 0; j < table[i].length; j++) {\n                sum += table[i][j];\n            }\n            System.out.println((i + 1) + \"行目：\" + sum);\n        }" }, "explanation": "`sum` をループの外で作ると、前の行の合計が残ったまま足されていきます。行ごとに0に戻すため、外側のループの中で `int sum = 0;` とします。" }
+      ],
+      "relatedChapters": [6, 5],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch06-q12",
+      "order": 12,
+      "format": 8,
+      "type": "code",
+      "title": "平均より高い点数",
+      "statement": "1行目に人数 `n`（1以上）、2行目に `n` 人の点数（整数）が与えられます。まず平均点を表示し、続けて平均点より高い点数を入力された順に1行ずつ表示するプログラムを書いてください（クラス名は `Main`）。平均は `double` で計算して、そのまま表示します。\n\n入力例：\n\n```\n5\n60 85 70 95 40\n```\n\n出力例：\n\n```\n平均：70.0\n85\n95\n```",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] scores = new int[n];\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            scores[i] = sc.nextInt();\n            sum += scores[i];\n        }\n        double avg = (double) sum / n;\n        System.out.println(\"平均：\" + avg);\n        for (int s : scores) {\n            if (s > avg) {\n                System.out.println(s);\n            }\n        }\n    }\n}\n",
+      "tests": [
+        { "stdin": "5\n60 85 70 95 40\n", "expectedStdout": "平均：70.0\n85\n95\n" },
+        { "stdin": "4\n50 50 50 51\n", "expectedStdout": "平均：50.25\n51\n" }
+      ],
+      "hints": [
+        "平均は、全員の点数を読み終えないとわかりません。点数を配列にとっておきましょう。",
+        "1回目のループで点数を配列に読み込みながら合計を求め、平均を計算します。",
+        "2回目のループで配列を先頭から調べ、平均より高い点数を表示します。"
+      ],
+      "explanation": "```java\nint n = sc.nextInt();\nint[] scores = new int[n];\nint sum = 0;\nfor (int i = 0; i < n; i++) {\n    scores[i] = sc.nextInt();\n    sum += scores[i];\n}\ndouble avg = (double) sum / n;\nSystem.out.println(\"平均：\" + avg);\nfor (int s : scores) {\n    if (s > avg) {\n        System.out.println(s);\n    }\n}\n```\n\n平均は全員の点数を読み終えないと求められません。そこで、1回目のループで点数を **配列にとっておき**、2回目のループで平均と比べます。これが、配列が必要になる典型的な場面です。\n\n2回目のループは添字が要らないので、拡張for文が便利です。",
+      "commonMistakes": [
+        { "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] scores = new int[n];\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            scores[i] = sc.nextInt();\n            sum += scores[i];\n        }\n        double avg = sum / n;\n        System.out.println(\"平均：\" + avg);\n        for (int s : scores) {\n            if (s > avg) {\n                System.out.println(s);\n            }\n        }\n    }\n}\n", "explanation": "`sum / n` は `int` どうしの割り算なので、小数点以下が切り捨てられます。`(double) sum / n` としましょう。" }
+      ],
+      "relatedChapters": [6, 5, 2],
+      "pcRecommended": true
+    }
+  ]
+}

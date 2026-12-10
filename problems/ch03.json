@@ -1,0 +1,304 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 3,
+  "title": "演算子と文字列",
+  "lesson": "lessons/ch03.md",
+  "problems": [
+    {
+      "id": "ch03-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "余りを求める",
+      "statement": "17個のアメを5人で同じ数ずつ分けたときの、余りの個数を求めます。空欄に入る演算子を答えてください。\n\n期待する表示：\n\n```\n2\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int rest = 17 {{blank:b1}} 5;\n        System.out.println(rest);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "%", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "2\n" }
+      ],
+      "hints": [
+        "割り算の「商」ではなく「余り」を求める演算子です。",
+        "C言語やPythonと同じ記号です。"
+      ],
+      "explanation": "`%` は割り算の余りを求める演算子です。`17 % 5` は `2` になります。\n\n`/` を使うと商の `3` になります。余りは「偶数か奇数か」（`n % 2 == 0`）や「何の倍数か」を調べるときによく使います。",
+      "commonMistakes": [
+        { "answers": { "b1": "/" }, "explanation": "`/` は割り算の商を求めます。`17 / 5` は `3` です。余りは `%` で求めます。" },
+        { "answers": { "b1": "mod" }, "explanation": "Javaには `mod` という演算子はありません。余りは `%` で求めます。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "足して代入する",
+      "statement": "`score` に10点を加えます。`score = score + 10` を短く書くための演算子を答えてください。\n\n期待する表示：\n\n```\n60\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int score = 50;\n        score {{blank:b1}} 10;\n        System.out.println(score);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "+=", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "60\n" }
+      ],
+      "hints": [
+        "2文字の演算子です。",
+        "「足す」と「代入する」の記号を組み合わせます。順番に気をつけましょう。"
+      ],
+      "explanation": "`score += 10;` は `score = score + 10;` と同じ意味です。同じように `-=`、`*=`、`/=`、`%=` もあります。\n\n記号の順番を逆にした `=+` は、エラーにはなりませんが「`score` に `+10` を代入する」という意味になり、`score` は `10` になってしまいます。",
+      "commonMistakes": [
+        { "answers": { "b1": "=+" }, "explanation": "`score =+ 10;` は `score = +10;` という意味になり、`score` は `10` になります。足して代入するのは `+=` です。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "条件を「かつ」で組み合わせる",
+      "statement": "18歳以上で、しかもチケットを持っているときだけ入場できます。空欄に入る演算子を答えてください。\n\n期待する表示：\n\n```\nfalse\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        boolean hasTicket = false;\n        boolean canEnter = age >= 18 {{blank:b1}} hasTicket;\n        System.out.println(canEnter);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "&&", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "false\n" }
+      ],
+      "hints": [
+        "「AかつB」を表す論理演算子です。",
+        "Pythonの `and` にあたる記号で、同じ記号を2つ並べます。"
+      ],
+      "explanation": "`&&` は「かつ」を表します。両方が `true` のときだけ `true` になります。\n\n| Java | Python |\n|---|---|\n| `&&` | `and` |\n| `\\|\\|` | `or` |\n| `!` | `not` |\n\n`age >= 18` は `true` ですが、`hasTicket` が `false` なので、結果は `false` です。",
+      "commonMistakes": [
+        { "answers": { "b1": "and" }, "explanation": "`and` はPythonの書き方です。Javaでは `&&` を使います。" },
+        { "answers": { "b1": "||" }, "explanation": "`||` は「または」です。片方が `true` なら `true` になるので、チケットがなくても入場できてしまいます。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "文字数を調べる",
+      "statement": "文字列 `word` の文字数を求めます。空欄に入るメソッド名を答えてください。\n\n期待する表示：\n\n```\n5\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        String word = \"Jav-A\";\n        int len = word.{{blank:b1}}();\n        System.out.println(len);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "length", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "5\n" }
+      ],
+      "hints": [
+        "「長さ」を意味する英単語です。",
+        "Pythonの `len` を省略せずに書いた形です。"
+      ],
+      "explanation": "文字列の文字数は `length()` で求めます。`\"Jav-A\".length()` は `5` です。\n\nPythonの `len(s)` のような関数はなく、文字列の「メソッド」として `s.length()` と呼び出します。配列の長さは `length`（かっこなし）で、第6章で学びます。",
+      "commonMistakes": [
+        { "answers": { "b1": "size" }, "explanation": "`String` に `size()` というメソッドはありません。文字数は `length()` です（`size()` は第14章で学ぶ `List` などで使います）。" },
+        { "answers": { "b1": "len" }, "explanation": "`len` はPythonの関数名です。Javaでは `length()` と書きます。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "前に付けるか後ろに付けるか",
+      "statement": "`a` を1増やし、増やしたあとの値を `b` に入れます。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n6\n6\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = {{blank:b1}};\n        System.out.println(a);\n        System.out.println(b);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "++a", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "6\n6\n" }
+      ],
+      "hints": [
+        "`++` を使います。変数の前に付けるか、後ろに付けるかで結果が変わります。",
+        "「先に増やしてから、その値を使う」のはどちらでしょうか。"
+      ],
+      "explanation": "`++a` は「`a` を増やしてから、その値を使う」ので、`b` は `6` になります。\n\n`a++` は「`a` の今の値を使ってから増やす」ので、`b` は `5` になります。\n\n| 式 | `a` | `b` |\n|---|---|---|\n| `int b = ++a;` | 6 | 6 |\n| `int b = a++;` | 6 | 5 |\n\n紛らわしいので、実際のプログラムでは `a++;` を単独の文として書き、ほかの式の中では使わないのがおすすめです。",
+      "commonMistakes": [
+        { "answers": { "b1": "a++" }, "explanation": "`a++` は今の値（5）を `b` に入れてから `a` を増やすので、`b` は `5` になります。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q06",
+      "order": 6,
+      "format": 2,
+      "type": "fill",
+      "title": "文字列が同じか比べる",
+      "statement": "入力した単語が `java` かどうかを調べます。空欄に入る式を書いてください。\n\n入力例：\n\n```\njava\n```\n\n出力例：\n\n```\ntrue\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String input = sc.next();\n        boolean same = {{blank:b1}};\n        System.out.println(same);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "input.equals(\"java\")", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "java\n", "expectedStdout": "true\n" },
+        { "stdin": "Java\n", "expectedStdout": "false\n" }
+      ],
+      "hints": [
+        "文字列の比較に `==` を使うと、中身が同じでも `false` になることがあります。",
+        "中身の文字が同じかどうかは、`equals` メソッドで比べます。"
+      ],
+      "explanation": "`input.equals(\"java\")` と書きます。\n\n- `==`：同じ文字列オブジェクトかどうかを比べる\n- `equals`：中身の文字が同じかどうかを比べる\n\n入力から読んだ文字列は新しく作られたオブジェクトなので、`input == \"java\"` は中身が `java` でも `false` になります。**文字列の比較には必ず `equals` を使いましょう。**\n\n大文字と小文字を区別しないなら `equalsIgnoreCase` を使います。",
+      "commonMistakes": [
+        { "answers": { "b1": "input == \"java\"" }, "explanation": "`==` は同じオブジェクトかどうかを比べるので、入力した `java` と比べると `false` になります。文字列の中身は `equals` で比べます。" },
+        { "answers": { "b1": "input.equalsIgnoreCase(\"java\")" }, "explanation": "`equalsIgnoreCase` は大文字と小文字を区別しないので、`Java` でも `true` になってしまいます。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q07",
+      "order": 7,
+      "format": 2,
+      "type": "fill",
+      "title": "文字列と数値の連結",
+      "statement": "`a` と `b` を足した値を「合計：」に続けて表示します。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\n合計：7\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        int a = 3;\n        int b = 4;\n        System.out.println({{blank:b1}});\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "\"合計：\" + (a + b)", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "合計：7\n" }
+      ],
+      "hints": [
+        "文字列と数値は `+` でつなげられます。",
+        "`+` は左から順に計算されます。数値として先に足したい部分は `( )` で囲みます。"
+      ],
+      "explanation": "`\"合計：\" + (a + b)` と書きます。\n\n`\"合計：\" + a + b` は左から順に計算されるので、\n\n1. `\"合計：\" + a` → `\"合計：3\"`（文字列）\n2. `\"合計：3\" + b` → `\"合計：34\"`\n\nとなり、`34` と表示されてしまいます。`(a + b)` とかっこで囲むと、先に数値として足されて `7` になります。",
+      "commonMistakes": [
+        { "answers": { "b1": "\"合計：\" + a + b" }, "explanation": "左から順に計算されるので、`\"合計：3\"` に `4` が文字としてつながり、`合計：34` になります。`(a + b)` とかっこで囲みましょう。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q08",
+      "order": 8,
+      "format": 2,
+      "type": "fill",
+      "title": "1文字を取り出す",
+      "statement": "文字列 `word` の最初の1文字を取り出します。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\nJ\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        String word = \"Java\";\n        char first = {{blank:b1}};\n        System.out.println(first);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "word.charAt(0)", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "J\n" }
+      ],
+      "hints": [
+        "文字列から1文字を取り出すメソッドを使います。位置は0から数えます。",
+        "「〜の位置の文字」を意味する `charAt` を使います。"
+      ],
+      "explanation": "`word.charAt(0)` で、0番目（最初）の文字 `'J'` を取り出せます。結果は `char` 型です。\n\nPythonの `word[0]` のように、文字列に `[ ]` を使うことはできません。最後の文字は `word.charAt(word.length() - 1)` で取り出せます。",
+      "commonMistakes": [
+        { "answers": { "b1": "word[0]" }, "explanation": "Javaでは文字列に `[ ]` を使えません（array required, but String found）。`word.charAt(0)` を使います。" },
+        { "answers": { "b1": "word.charAt(1)" }, "explanation": "位置は0から数えます。`charAt(1)` は2文字目の `a` です。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q09",
+      "order": 9,
+      "format": 2,
+      "type": "fill",
+      "title": "文字列の一部を取り出す",
+      "statement": "文字列 `s` から、先頭の `Jav-A` の部分だけを取り出します。空欄に入る式を書いてください。\n\n期待する表示：\n\n```\nJav-A\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Jav-A Learning\";\n        String head = {{blank:b1}};\n        System.out.println(head);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "s.substring(0, 5)", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "Jav-A\n" }
+      ],
+      "hints": [
+        "`substring(開始位置, 終了位置)` を使います。位置は0から数えます。",
+        "終了位置の文字は含まれません。`Jav-A` は5文字です。"
+      ],
+      "explanation": "`s.substring(0, 5)` は、0番目から5番目の **手前** まで（0〜4番目）を取り出します。\n\n```\n J  a  v  -  A     L ...\n 0  1  2  3  4  5  6 ...\n```\n\nPythonの `s[0:5]` と同じ範囲です。終了位置を含まないので、「開始位置 + 文字数」を終了位置にすると覚えましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "s.substring(0, 4)" }, "explanation": "終了位置の文字は含まれないので、`substring(0, 4)` は `Jav-` になります。" },
+        { "answers": { "b1": "s.substring(1, 5)" }, "explanation": "位置は0から数えます。`substring(1, 5)` は `av-A` になります。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q10",
+      "order": 10,
+      "format": 3,
+      "type": "fill",
+      "title": "書式を指定して表示する",
+      "statement": "円周率 `pi` を小数点以下2桁で表示する1行を書いてください。`System.out.printf` を使います。\n\n期待する表示：\n\n```\n円周率は3.14です\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        double pi = Math.PI;\n        {{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "System.out.printf(\"円周率は%.2fです%n\", pi);", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "円周率は3.14です\n" }
+      ],
+      "hints": [
+        "`System.out.printf(\"書式\", 値);` の形で書きます。C言語の `printf` とほぼ同じです。",
+        "小数点以下2桁の小数は `%.2f`、改行は `%n` です。"
+      ],
+      "explanation": "`System.out.printf(\"円周率は%.2fです%n\", pi);` と書きます。\n\n- `%.2f`：小数を小数点以下2桁で表示する（3桁目で四捨五入）\n- `%n`：改行（`println` と違い、`printf` は自動では改行しない）\n\n`String.format(\"円周率は%.2fです\", pi)` で、表示せずに文字列として作ることもできます。",
+      "commonMistakes": [
+        { "answers": { "b1": "System.out.printf(\"円周率は%dです%n\", pi);" }, "explanation": "`%d` は整数用です。小数を渡すと実行時にエラー（IllegalFormatConversionException）になります。小数は `%f` を使います。" },
+        { "answers": { "b1": "System.out.println(\"円周率は\" + pi + \"です\");" }, "explanation": "そのままつなげると `3.141592653589793` と全部の桁が表示されます。桁数を指定するには `printf` を使います。" }
+      ],
+      "relatedChapters": [3]
+    },
+    {
+      "id": "ch03-q11",
+      "order": 11,
+      "format": 4,
+      "type": "fill",
+      "title": "文字列を調べて表示する",
+      "statement": "入力した単語 `word` について、次の3行を表示してください。\n\n1. `大文字：` に続けて、すべて大文字にした単語\n2. `文字数：` に続けて、単語の文字数\n3. `最後の文字：` に続けて、単語の最後の1文字\n\n入力例：\n\n```\nJav-A\n```\n\n出力例：\n\n```\n大文字：JAV-A\n文字数：5\n最後の文字：A\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String word = sc.next();\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        System.out.println(\"大文字：\" + word.toUpperCase());\n        System.out.println(\"文字数：\" + word.length());\n        System.out.println(\"最後の文字：\" + word.charAt(word.length() - 1));", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "Jav-A\n", "expectedStdout": "大文字：JAV-A\n文字数：5\n最後の文字：A\n" },
+        { "stdin": "java21\n", "expectedStdout": "大文字：JAVA21\n文字数：6\n最後の文字：1\n" }
+      ],
+      "hints": [
+        "大文字にするのは `toUpperCase()`、文字数は `length()`、1文字を取り出すのは `charAt(位置)` です。",
+        "最後の文字の位置は「文字数 - 1」です。位置は0から数えるためです。"
+      ],
+      "explanation": "```java\nSystem.out.println(\"大文字：\" + word.toUpperCase());\nSystem.out.println(\"文字数：\" + word.length());\nSystem.out.println(\"最後の文字：\" + word.charAt(word.length() - 1));\n```\n\n最後の文字は `charAt(word.length() - 1)` です。`charAt(word.length())` とすると、文字列の範囲の外を指すので実行時にエラー（StringIndexOutOfBoundsException）になります。\n\nなお、`toUpperCase()` は新しい文字列を返すだけで、`word` そのものは変わりません。",
+      "commonMistakes": [
+        { "answers": { "b1": "        System.out.println(\"大文字：\" + word.toUpperCase());\n        System.out.println(\"文字数：\" + word.length());\n        System.out.println(\"最後の文字：\" + word.charAt(word.length()));" }, "explanation": "位置は0から数えるので、最後の文字は `word.length() - 1` 番目です。`word.length()` 番目は範囲の外で、実行時にエラーになります。" }
+      ],
+      "relatedChapters": [3],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch03-q12",
+      "order": 12,
+      "format": 8,
+      "type": "code",
+      "title": "秒を時間・分・秒に直す",
+      "statement": "秒数を表す整数を入力から読み、「H時間M分S秒」の形で表示するプログラムを書いてください（クラス名は `Main`）。\n\n入力例：\n\n```\n3725\n```\n\n出力例：\n\n```\n1時間2分5秒\n```",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int total = sc.nextInt();\n        int h = total / 3600;\n        int m = total % 3600 / 60;\n        int s = total % 60;\n        System.out.println(h + \"時間\" + m + \"分\" + s + \"秒\");\n    }\n}\n",
+      "tests": [
+        { "stdin": "3725\n", "expectedStdout": "1時間2分5秒\n" },
+        { "stdin": "59\n", "expectedStdout": "0時間0分59秒\n" }
+      ],
+      "hints": [
+        "1時間は3600秒、1分は60秒です。",
+        "時間は `total / 3600` です。残りの秒は `total % 3600` で求められます。",
+        "分は「残りの秒 / 60」、秒は `total % 60` です。"
+      ],
+      "explanation": "```java\nint h = total / 3600;\nint m = total % 3600 / 60;\nint s = total % 60;\nSystem.out.println(h + \"時間\" + m + \"分\" + s + \"秒\");\n```\n\n- `/`（商）で「何時間か」を求める\n- `%`（余り）で「時間に入りきらなかった秒」を求め、それを60で割って分にする\n- 60で割った余りが秒\n\n`total % 3600 / 60` は、`%` と `/` が同じ優先順位なので左から順に計算されます。わかりにくければ `(total % 3600) / 60` と書いてもかまいません。\n\n連結の最初が `h`（数値）ですが、`h + \"時間\"` で文字列になり、以降はすべて文字列としてつながります。",
+      "relatedChapters": [3, 2],
+      "pcRecommended": true
+    }
+  ]
+}

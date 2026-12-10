@@ -1,0 +1,258 @@
+{
+  "$schema": "./schema.json",
+  "chapter": 5,
+  "title": "繰り返し",
+  "lesson": "lessons/ch05.md",
+  "problems": [
+    {
+      "id": "ch05-q01",
+      "order": 1,
+      "format": 1,
+      "type": "fill",
+      "title": "回数を決めてくり返す",
+      "statement": "1から5までを1行ずつ表示します。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n1\n2\n3\n4\n5\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        {{blank:b1}} (int i = 1; i <= 5; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "for", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "1\n2\n3\n4\n5\n" }
+      ],
+      "hints": [
+        "`( )` の中が「初期化; 条件; 更新」の3つに分かれているループです。",
+        "C言語やPythonにもある3文字のキーワードです。"
+      ],
+      "explanation": "`for (int i = 1; i <= 5; i++)` は、C言語と同じ形の `for` 文です。\n\n1. `int i = 1`：最初に `i` を1にする\n2. `i <= 5`：`i` が5以下の間くり返す\n3. `i++`：1回ごとに `i` を1増やす\n\nPythonの `for i in range(1, 6):` にあたります。",
+      "commonMistakes": [
+        { "answers": { "b1": "while" }, "explanation": "`while` の `( )` には条件を1つだけ書きます。「初期化; 条件; 更新」の3つを書けるのは `for` です。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q02",
+      "order": 2,
+      "format": 1,
+      "type": "fill",
+      "title": "条件が成り立つ間くり返す",
+      "statement": "入力した正の整数の桁数を数えます。空欄に入るキーワードを答えてください。\n\n入力例：\n\n```\n12345\n```\n\n出力例：\n\n```\n5桁\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int count = 0;\n        {{blank:b1}} (n > 0) {\n            n /= 10;\n            count++;\n        }\n        System.out.println(count + \"桁\");\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "while", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "12345\n", "expectedStdout": "5桁\n" },
+        { "stdin": "7\n", "expectedStdout": "1桁\n" }
+      ],
+      "hints": [
+        "`( )` の中に条件だけを書くループです。",
+        "「〜の間」を意味する英単語です。"
+      ],
+      "explanation": "`while (条件)` は、条件が `true` の間くり返します。\n\n`n /= 10` で最後の桁を1つずつ取り除き、`n` が0になるまでに何回くり返したかを数えています。\n\n| 回 | `n` | `count` |\n|---|---|---|\n| 前 | 12345 | 0 |\n| 1 | 1234 | 1 |\n| 2 | 123 | 2 |\n| 3 | 12 | 3 |\n| 4 | 1 | 4 |\n| 5 | 0 | 5 |\n\nくり返す回数が前もってわからないときは、`while` が向いています。",
+      "commonMistakes": [
+        { "answers": { "b1": "if" }, "explanation": "`if` は1回だけ調べて終わるので、くり返しません。`12345` でも `1桁` になります。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q03",
+      "order": 3,
+      "format": 1,
+      "type": "fill",
+      "title": "ループを抜ける",
+      "statement": "2乗すると `n` より大きくなる、最小の正の整数を表示します。見つかったらループを終えるよう、空欄に入るキーワードを答えてください。\n\n入力例：\n\n```\n50\n```\n\n出力例：\n\n```\n8\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        for (int i = 1; i <= 100; i++) {\n            if (i * i > n) {\n                System.out.println(i);\n                {{blank:b1}};\n            }\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "break", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "50\n", "expectedStdout": "8\n" },
+        { "stdin": "9\n", "expectedStdout": "4\n" }
+      ],
+      "hints": [
+        "見つかったあともループが続くと、9、10、11……も表示されてしまいます。",
+        "第4章の `switch` 文でも使ったキーワードです。"
+      ],
+      "explanation": "`break` を実行すると、ループをすぐに抜けます。\n\n`i * i > n` を満たす最初の `i` を表示したら、それ以上調べる必要はないので `break` で終わります。`break` がないと、条件を満たす `i` がすべて表示されてしまいます。",
+      "commonMistakes": [
+        { "answers": { "b1": "continue" }, "explanation": "`continue` は次の回に進むだけで、ループは終わりません。8のあとに9、10……も表示されます。" },
+        { "answers": { "b1": "" }, "explanation": "ループを抜けないと、条件を満たす数がすべて表示されてしまいます。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q04",
+      "order": 4,
+      "format": 1,
+      "type": "fill",
+      "title": "次の回に進む",
+      "statement": "1から10までのうち、3の倍数以外を1行ずつ表示します。空欄に入るキーワードを答えてください。\n\n期待する表示：\n\n```\n1\n2\n4\n5\n7\n8\n10\n```",
+      "template": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 10; i++) {\n            if (i % 3 == 0) {\n                {{blank:b1}};\n            }\n            System.out.println(i);\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "continue", "size": "word" }
+      ],
+      "tests": [
+        { "stdin": "", "expectedStdout": "1\n2\n4\n5\n7\n8\n10\n" }
+      ],
+      "hints": [
+        "3の倍数のときは表示を飛ばして、次の数に進みます。",
+        "「続ける」を意味する英単語です。"
+      ],
+      "explanation": "`continue` を実行すると、その回の残りの処理（ここでは `println`）を飛ばして、次の回に進みます。\n\n- `break`：ループ全体を終える\n- `continue`：今の回だけを終えて、次の回に進む\n\n`break` にすると、3になった時点でループが終わり、1と2しか表示されません。",
+      "commonMistakes": [
+        { "answers": { "b1": "break" }, "explanation": "`break` はループ全体を終えるので、1と2しか表示されません。今の回だけ飛ばすには `continue` を使います。" },
+        { "answers": { "b1": "pass" }, "explanation": "`pass` はPythonの「何もしない」文で、Javaにはありません。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q05",
+      "order": 5,
+      "format": 2,
+      "type": "fill",
+      "title": "くり返す条件",
+      "statement": "1から `n` までを1行ずつ表示します。空欄に入る条件式を書いてください。\n\n入力例：\n\n```\n3\n```\n\n出力例：\n\n```\n1\n2\n3\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        for (int i = 1; {{blank:b1}}; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "i <= n", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "3\n", "expectedStdout": "1\n2\n3\n" },
+        { "stdin": "1\n", "expectedStdout": "1\n" }
+      ],
+      "hints": [
+        "`i` は1から始まり、`n` も表示したいです。",
+        "`<` と `<=` のどちらを使うかで、最後の回が変わります。"
+      ],
+      "explanation": "`i <= n` と書きます。`i` が `n` と等しいときも表示したいので、`<` ではなく `<=` です。\n\n- `for (int i = 1; i <= n; i++)`：1〜n（n回）\n- `for (int i = 0; i < n; i++)`：0〜n-1（n回）\n\nどちらも `n` 回くり返しますが、`i` の値が違います。1回多い・少ない間違い（off-by-one）を防ぐには、最初と最後の回の `i` を確かめましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "i < n" }, "explanation": "`i < n` だと、`i` が `n` になったときにループが終わり、`n` が表示されません。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q06",
+      "order": 6,
+      "format": 2,
+      "type": "fill",
+      "title": "0が入力されるまでくり返す",
+      "statement": "整数を1つずつ読んで足していき、0が入力されたら合計を表示します。do-while文の空欄に入る条件式を書いてください。\n\n入力例：\n\n```\n3 5 2 0\n```\n\n出力例：\n\n```\n合計：10\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int sum = 0;\n        int n;\n        do {\n            n = sc.nextInt();\n            sum += n;\n        } while ({{blank:b1}});\n        System.out.println(\"合計：\" + sum);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "n != 0", "size": "expression" }
+      ],
+      "tests": [
+        { "stdin": "3 5 2 0\n", "expectedStdout": "合計：10\n" },
+        { "stdin": "0\n", "expectedStdout": "合計：0\n" }
+      ],
+      "hints": [
+        "do-while文は、条件が `true` の間くり返します。",
+        "「0でない間くり返す」と考えます。「等しくない」の演算子は `!=` です。"
+      ],
+      "explanation": "`n != 0` と書きます。「`n` が0でない間くり返す」という意味です。\n\ndo-while文は、先に `{ }` の中を1回実行してから条件を調べます。最初に読む値がわからないので、「まず読んでから、続けるかどうかを決める」この問題にはdo-whileが向いています。\n\n`while (...)` の後ろの `;` を忘れないようにしましょう。",
+      "commonMistakes": [
+        { "answers": { "b1": "n == 0" }, "explanation": "条件は「くり返す条件」です。`n == 0` だと、0以外が入力された時点でループが終わってしまいます。" }
+      ],
+      "relatedChapters": [5]
+    },
+    {
+      "id": "ch05-q07",
+      "order": 7,
+      "format": 3,
+      "type": "fill",
+      "title": "合計を求める",
+      "statement": "1から `n` までの合計を求めます。ループの中の空欄に1行を書いてください。\n\n入力例：\n\n```\n10\n```\n\n出力例：\n\n```\n55\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            {{blank:b1}}\n        }\n        System.out.println(sum);\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "sum += i;", "size": "line" }
+      ],
+      "tests": [
+        { "stdin": "10\n", "expectedStdout": "55\n" },
+        { "stdin": "100\n", "expectedStdout": "5050\n" }
+      ],
+      "hints": [
+        "1回ごとに、`sum` に `i` を足していきます。",
+        "`sum = sum + i;` を短く書くと？"
+      ],
+      "explanation": "`sum += i;`（`sum = sum + i;` と同じ）と書きます。\n\n`sum` は0から始まり、1回ごとに `i` が足されていきます。\n\n```\n0 + 1 = 1\n1 + 2 = 3\n3 + 3 = 6\n...\n```\n\n合計を入れる変数は、**ループの前で0にしておく** のがポイントです。ループの中で `int sum = 0;` と書くと、毎回0に戻ってしまいます（しかもループの外では使えません）。",
+      "commonMistakes": [
+        { "answers": { "b1": "sum = i;" }, "explanation": "`sum = i;` だと、毎回 `i` で上書きされるだけで、最後の `n` しか残りません。足していくには `sum += i;` です。" }
+      ],
+      "relatedChapters": [5, 3]
+    },
+    {
+      "id": "ch05-q08",
+      "order": 8,
+      "format": 4,
+      "type": "fill",
+      "title": "星で三角形を描く",
+      "statement": "高さ `n` の直角三角形を `*` で描いてください。1行目は `*` が1個、2行目は2個……と増やします。\n\n入力例：\n\n```\n3\n```\n\n出力例：\n\n```\n*\n**\n***\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        for (int i = 1; i <= n; i++) {\n            for (int j = 0; j < i; j++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "3\n", "expectedStdout": "*\n**\n***\n" },
+        { "stdin": "5\n", "expectedStdout": "*\n**\n***\n****\n*****\n" }
+      ],
+      "hints": [
+        "外側のループで行（1〜n行目）を、内側のループで1行の中の `*` をくり返します。",
+        "`i` 行目には `*` を `i` 個表示します。改行しない `print` を使いましょう。",
+        "1行分の `*` を表示し終えたら、`System.out.println();` で改行します。"
+      ],
+      "explanation": "```java\nfor (int i = 1; i <= n; i++) {\n    for (int j = 0; j < i; j++) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}\n```\n\n- 外側のループ（`i`）：何行目か\n- 内側のループ（`j`）：その行に `*` を `i` 個表示する\n- 内側のループのあとで `println()` を呼んで改行する\n\n内側のループは、外側の1回ごとに最初から実行されます。\n\n文字列の `repeat` を使って `System.out.println(\"*\".repeat(i));` と書くこともできます。",
+      "relatedChapters": [5],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch05-q09",
+      "order": 9,
+      "format": 4,
+      "type": "fill",
+      "title": "FizzBuzz",
+      "statement": "1から `n` までの数を1行ずつ表示します。ただし、次のように置き換えます。\n\n- 3の倍数かつ5の倍数なら `FizzBuzz`\n- 3の倍数なら `Fizz`\n- 5の倍数なら `Buzz`\n\n入力例：\n\n```\n15\n```\n\n出力例：\n\n```\n1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n```",
+      "template": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n{{blank:b1}}\n    }\n}\n",
+      "blanks": [
+        { "id": "b1", "answer": "        for (int i = 1; i <= n; i++) {\n            if (i % 15 == 0) {\n                System.out.println(\"FizzBuzz\");\n            } else if (i % 3 == 0) {\n                System.out.println(\"Fizz\");\n            } else if (i % 5 == 0) {\n                System.out.println(\"Buzz\");\n            } else {\n                System.out.println(i);\n            }\n        }", "size": "block" }
+      ],
+      "tests": [
+        { "stdin": "15\n", "expectedStdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n" }
+      ],
+      "hints": [
+        "`for` で1から `n` までくり返し、その中で `if` を使って表示を分けます。",
+        "「3の倍数かつ5の倍数」は「15の倍数」です。",
+        "条件を調べる順番が大切です。15の倍数を最初に調べないと、15が「Fizz」になってしまいます。"
+      ],
+      "explanation": "```java\nfor (int i = 1; i <= n; i++) {\n    if (i % 15 == 0) {\n        System.out.println(\"FizzBuzz\");\n    } else if (i % 3 == 0) {\n        System.out.println(\"Fizz\");\n    } else if (i % 5 == 0) {\n        System.out.println(\"Buzz\");\n    } else {\n        System.out.println(i);\n    }\n}\n```\n\nループ（第5章）と条件分岐（第4章）を組み合わせる、プログラミングの定番問題です。\n\n`if` は上から順に調べるので、**いちばん厳しい条件（15の倍数）を最初に** 書きます。`i % 3 == 0` を先に書くと、15は「Fizz」になって終わってしまいます。",
+      "commonMistakes": [
+        { "answers": { "b1": "        for (int i = 1; i <= n; i++) {\n            if (i % 3 == 0) {\n                System.out.println(\"Fizz\");\n            } else if (i % 5 == 0) {\n                System.out.println(\"Buzz\");\n            } else if (i % 15 == 0) {\n                System.out.println(\"FizzBuzz\");\n            } else {\n                System.out.println(i);\n            }\n        }" }, "explanation": "15は3の倍数でもあるので、先に `i % 3 == 0` に当てはまって「Fizz」になります。15の倍数を最初に調べましょう。" }
+      ],
+      "relatedChapters": [5, 4],
+      "pcRecommended": true
+    },
+    {
+      "id": "ch05-q10",
+      "order": 10,
+      "format": 8,
+      "type": "code",
+      "title": "最大・最小・平均",
+      "statement": "1行目に個数 `n`（1以上）、2行目に `n` 個の整数が与えられます。最大値・最小値・平均を表示するプログラムを書いてください（クラス名は `Main`）。平均は `double` で計算して、そのまま表示します。\n\n入力例：\n\n```\n5\n3 9 -2 7 4\n```\n\n出力例：\n\n```\n最大：9\n最小：-2\n平均：4.2\n```",
+      "starterCode": "import java.util.Scanner;\n\n// ここにプログラム全体を書いてください（クラス名は Main）\n",
+      "modelAnswer": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int first = sc.nextInt();\n        int max = first;\n        int min = first;\n        int sum = first;\n        for (int i = 1; i < n; i++) {\n            int x = sc.nextInt();\n            if (x > max) {\n                max = x;\n            }\n            if (x < min) {\n                min = x;\n            }\n            sum += x;\n        }\n        System.out.println(\"最大：\" + max);\n        System.out.println(\"最小：\" + min);\n        System.out.println(\"平均：\" + (double) sum / n);\n    }\n}\n",
+      "tests": [
+        { "stdin": "5\n3 9 -2 7 4\n", "expectedStdout": "最大：9\n最小：-2\n平均：4.2\n" },
+        { "stdin": "3\n-5 -1 -9\n", "expectedStdout": "最大：-1\n最小：-9\n平均：-5.0\n" }
+      ],
+      "hints": [
+        "まず `n` を読み、ループで `n` 個の整数を1つずつ読みます。",
+        "最大値と最小値は、最初に読んだ値で初期化しましょう。`0` で初期化すると、すべて負の数のときに困ります。",
+        "平均は `(double) sum / n` で、小数で計算します。"
+      ],
+      "explanation": "```java\nint n = sc.nextInt();\nint first = sc.nextInt();\nint max = first;\nint min = first;\nint sum = first;\nfor (int i = 1; i < n; i++) {\n    int x = sc.nextInt();\n    if (x > max) {\n        max = x;\n    }\n    if (x < min) {\n        min = x;\n    }\n    sum += x;\n}\nSystem.out.println(\"最大：\" + max);\nSystem.out.println(\"最小：\" + min);\nSystem.out.println(\"平均：\" + (double) sum / n);\n```\n\nポイントは3つです。\n\n1. **最大値・最小値は最初の値で初期化する**：`int max = 0;` だと、入力がすべて負の数のときに最大値が0になってしまう\n2. 残りは `n - 1` 個なので、ループは `i = 1` から始める\n3. 平均は `int` どうしの割り算にならないよう `(double)` でキャストする（第2章）\n\n`Integer.MIN_VALUE`（`int` の最小値）で `max` を初期化する方法もあります。",
+      "commonMistakes": [
+        { "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int max = 0;\n        int min = 0;\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            int x = sc.nextInt();\n            if (x > max) {\n                max = x;\n            }\n            if (x < min) {\n                min = x;\n            }\n            sum += x;\n        }\n        System.out.println(\"最大：\" + max);\n        System.out.println(\"最小：\" + min);\n        System.out.println(\"平均：\" + (double) sum / n);\n    }\n}\n", "explanation": "最大値と最小値を `0` で初期化しているため、すべて負の数のときに最大値が `0` に、すべて正の数のときに最小値が `0` になってしまいます。最初に読んだ値で初期化しましょう。" }
+      ],
+      "relatedChapters": [5, 2],
+      "pcRecommended": true
+    }
+  ]
+}
