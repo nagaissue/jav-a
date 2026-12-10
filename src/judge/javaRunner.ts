@@ -33,6 +33,12 @@ const TIMEOUT_EXIT_CODE = 124;
 const STILL_RUNNING_EXIT_CODE = 125;
 /** 親の画面の予備の見張りを、Java側の制限時間よりどれだけ遅らせるか */
 const JAVA_TIMEOUT_MARGIN_MS = 3000;
+/**
+ * 同じ実行環境でこの回数だけ実行したら、作り直す。
+ * 同じ iframe で45回ほど実行を続けると CheerpJ が応答しなくなり、画面全体が固まった
+ * （Playwright で2回とも45〜46回目に再現。問題の中身にはよらない）
+ */
+const RECYCLE_AFTER_RUNS = 20;
 
 class JavaRunner {
   private iframe: HTMLIFrameElement | null = null;
@@ -40,6 +46,8 @@ class JavaRunner {
   private listeners = new Set<Listener>();
   private pending = new Map<string, (msg: any) => void>();
   private seq = 0;
+  /** 今の実行環境で実行した回数 */
+  private runsSinceStart = 0;
 
   constructor() {
     window.addEventListener("message", (e) => {
@@ -74,8 +82,17 @@ class JavaRunner {
     this.pending.clear();
     this.iframe?.remove();
     this.iframe = null;
+    this.runsSinceStart = 0;
     this.setState("loading");
     this.start();
+  }
+
+  /**
+   * 実行回数が多くなっていたら、実行環境を作り直す。
+   * 判定の途中で作り直すと待ち時間が延びるので、1問の判定が終わったときに呼ぶ
+   */
+  recycleIfWorn() {
+    if (this.runsSinceStart >= RECYCLE_AFTER_RUNS && this.pending.size === 0) this.restart();
   }
 
   private setState(s: RunnerState) {
@@ -112,6 +129,7 @@ class JavaRunner {
     this.start();
     await this.waitUntilLoaded();
     const id = `r${++this.seq}`;
+    this.runsSinceStart++;
 
     return new Promise<RunOutcome>((resolve) => {
       let timer = 0;

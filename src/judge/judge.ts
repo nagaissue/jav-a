@@ -80,7 +80,9 @@ const RUNTIME_ADVICE: [RegExp, string][] = [
   [/ArrayIndexOutOfBoundsException/, "配列の範囲の外を使おうとしました（ArrayIndexOutOfBoundsException）。添字が 0 〜 長さ-1 に収まっているか確かめましょう。"],
   [/StringIndexOutOfBoundsException/, "文字列の範囲の外を使おうとしました（StringIndexOutOfBoundsException）。"],
   [/NullPointerException/, "null のものを使おうとしました（NullPointerException）。"],
-  [/ArithmeticException/, "計算できない計算をしました（ArithmeticException）。0 で割っていないか確かめましょう。"],
+  [/ArithmeticException: \/ by zero/, "0 で割り算をしました（ArithmeticException）。割る数が 0 にならないか確かめましょう。"],
+  // ブラウザ内（CheerpJ）では、終わらない再帰が StackOverflowError ではなく、メッセージのない ArithmeticException になる
+  [/ArithmeticException(?!:)/, "メソッドの呼び出しが深くなりすぎた可能性があります。再帰に終わりの条件があるか、その条件に届くかを確かめましょう。"],
   [/NumberFormatException/, "数値に変換できない文字列を変換しようとしました（NumberFormatException）。"],
   [/InputMismatchException|NoSuchElementException/, "入力の読み取りに失敗しました。読み取る型や回数が入力と合っているか確かめましょう。"],
   [/IllegalFormatConversionException/, "printf の書式と値の型が合っていません（%d は整数、%f は小数、%s は文字列）。"],
@@ -92,6 +94,19 @@ const adviceFor = (text: string, table: [RegExp, string][]) =>
 
 /** ユーザの解答を判定する */
 export async function judge(
+  problem: Problem,
+  input: Record<string, string> | string,
+  onPhase?: (p: "compile" | "run") => void,
+): Promise<JudgeResult> {
+  try {
+    return await judgeAllTests(problem, input, onPhase);
+  } finally {
+    // 実行回数が多くなっていたら、次の判定に備えて実行環境を作り直す
+    javaRunner.recycleIfWorn();
+  }
+}
+
+async function judgeAllTests(
   problem: Problem,
   input: Record<string, string> | string,
   onPhase?: (p: "compile" | "run") => void,
