@@ -23,6 +23,17 @@ Claude Codeでリポジトリ内のファイルを編集したら、作業の最
 - 次にやること：リポジトリの初期構成、第1章の問題作成
 ```
 
+## ブランチ
+
+作業ごとにブランチを作ってコミットすること。運用の詳細は [docs/git-workflow.md](docs/git-workflow.md) を参照する。
+
+- ブランチを切るまでもない小さな変更は、main に直接コミットしてよい（ユーザーの判断）
+  - 例：AGENTS.md・HANDOVER.md・docs/ などの文書やルールの更新、README の小さな修正、誤字の修正
+  - アプリの動き（src/、public/）、問題と解説（problems/、lessons/）、CI（.github/）の変更はブランチを作る
+- ブランチは main から作り、名前は `種類/内容` にする（種類：`content`、`feat`、`fix`、`docs`、`ci`。例：`content/ch08`）
+- push とプルリクエストの作成は、ユーザーの指示があったときに行う
+- main へのマージはユーザーが行う
+
 ## コミット
 
 ユーザーからコミットを指示されたら、Author と Committer の両方を `Claude [使用モデル] <noreply@anthropic.com>` にすること。

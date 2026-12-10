@@ -1,0 +1,2 @@
+# テキストファイルの改行コードを LF にそろえる（docs/git-workflow.md の 3）
+* text=auto eol=lf
